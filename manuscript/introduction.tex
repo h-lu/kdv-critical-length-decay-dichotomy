@@ -1,0 +1,253 @@
+\section{Introduction}
+We consider the unforced real Korteweg--de Vries equation
+\begin{equation}\label{eq:kdv}
+ \begin{cases}
+ u_t+u_x+u_{xxx}+u u_x=0,&t>0,\quad 0<x<L,\\
+ u(t,0)=u(t,L)=u_x(t,L)=0,& t>0,\\
+ u(0,x)=u_0(x),&0<x<L.
+ \end{cases}
+\end{equation}
+The squared $L^2$ norm decreases at the rate $|u_x(t,0)|^2$.
+For the linearized equation this observation vanishes on a nonzero
+space of periodic solutions precisely at the critical lengths
+identified by Rosier \cite[Lemma~3.5]{Rosier},
+\begin{equation}\label{eq:lengths}
+ \cN=\left\{2\pi\sqrt{N/3}: N=k^2+kl+l^2,\quad
+                      k,l\text{ positive integers}\right\}.
+\end{equation}
+Let $M$ be the real space of undamped initial states. Its
+dimension counts the ordered pairs in \eqref{eq:lengths} for this
+$N$. A diagonal pair gives a stationary direction, an off-diagonal
+pair and its reverse an oscillatory plane.
+
+Does nonlinear interaction dissipate all sufficiently small states
+at these lengths, and how fast can a fixed solution decay?
+Niu and Xiang \cite[\S2.4.5]{NX} singled out the problem of
+polynomial decay for odd $\dim M>1$ and the distinction between
+$3\nmid N$ and $3\mid N$ in even dimension. We obtain the same sharp norm
+exponent in all three cases. The key condition concerns a linear boundary
+problem at twice each positive frequency. For the statement at
+\emph{all} critical lengths we use the complex Schanuel theorem of
+OpenAI \cite[Theorem~1.1, December 11 release]{Schanuel}. We also
+give results independent of that input.
+
+\subsection{The decay dichotomy}
+Write $H=L^2(0,L;\R)$, with norm $\|\cdot\|$, and let $P,Q$ be
+the orthogonal projections onto $M,M^\perp$. We use the global
+energy solution in $C([0,\infty);H)\cap
+L^2_{\mathrm{loc}}([0,\infty);H^1_0(0,L))$ constructed in
+Proposition~\ref{prop:wp}. The boundary derivative at zero is a
+trace in $L^2$ of time.
+
+Each pair $k>l$ gives a positive undamped frequency
+$p=(2k+l)(k-l)(k+2l)/(3N)^{3/2}$. To test the boundary response at
+$2p$, set $\Gamma_{2p}=h'(0)$, where $h$ solves
+$h'''+h'-2\ii p h=0$ with $h(0)=-1$,
+$h(L)=-\exp(4\pi\ii(k-l)/3)$ and $h'(L)=0$.
+Lemma~\ref{lem:modes} and Proposition~\ref{prop:cubics}
+give unique solvability.
+
+\begin{theorem}\label{thm:main}
+Assume the external complex Schanuel theorem stated in
+Section~\ref{sec:input}. For every $L\in\cN$ there are $\varepsilon,c_0,C,\omega>0$
+and a real analytic map $\gamma$ from a neighbourhood of zero
+in $M^\perp$ into $M$ satisfying $\gamma(0)=D\gamma(0)=0$.
+For $\|u_0\|\le\varepsilon$ put
+$r_0=\|Pu_0-\gamma(Qu_0)\|$. Then for all $t\ge0$,
+\begin{align}
+ \|u(t)\|&\le \frac{C\|u_0\|}{\sqrt{1+t\|u_0\|^2}},
+      \label{eq:uniform}\\
+ \frac{c_0 r_0}{\sqrt{1+t r_0^2}}\ &\le\ \|u(t)\|\ \le\
+ C\left(\frac{r_0}{\sqrt{1+t r_0^2}}+\ee^{-\omega t}\|u_0\|\right).
+      \label{eq:two-sided}
+\end{align}
+The graph of $\gamma$ is locally invariant. It consists precisely
+of the small initial states with exponential decay.
+At a given critical length the same conclusions follow without
+this external theorem under the sufficient condition
+\begin{equation}\label{eq:test}
+ \Gamma_{2p}\ne0 \qquad\text{for every positive undamped frequency }p.
+\end{equation}
+\end{theorem}
+
+We call solutions on this graph fast and the other small solutions
+slow. Every slow solution has $\|u(t)\|\asymp t^{-1/2}$ and
+$\|u(t)\|^2\asymp t^{-1}$ as $t\to\infty$.
+The graph has codimension $\dim M$. Since $\gamma(0)=0$,
+every sufficiently small nonzero datum in $M$ is slow.
+
+Outside $\cN$ the whole sufficiently small ball decays exponentially.
+Indeed the linear solution operator satisfies $\|S(t_0)\|<1$
+for some $t_0>0$ by Section~\ref{sec:modes}.
+By the proof of Proposition~\ref{prop:wp}, $S(t_0)$ is the derivative
+at zero of the nonlinear time-$t_0$ map.
+The smallness restriction is essential.
+Doronin and Natali \cite[Theorem~1 and \S3]{DN} constructed
+nonzero stationary solutions, with repetition of a shorter period
+giving examples on every interval. All constants here may depend
+on the fixed length.
+
+In the notation of \cite[Definition~2.4]{NX}, $\cN^1$ consists of
+lengths with only a diagonal pair. Since $N\equiv(k-l)^2\pmod3$,
+the lengths in $\cN^2$ have $N\equiv1\pmod3$ and even $\dim M$.
+Those in $\cN^3$ have $3\mid N$ and at least one off-diagonal pair.
+They have even $\dim M$ in the absence of a diagonal pair.
+If a diagonal pair is also present, we call the length \emph{mixed}.
+Then $\dim M$ is odd and greater than one.
+
+\begin{corollary}\label{cor:independent}
+\textup{(1)} If the only pair is diagonal, \eqref{eq:test} is vacuous.
+
+\noindent\textup{(2)} Direct verification gives \eqref{eq:test}
+for each of the twelve values
+\[
+ N=7,\ 21,\ 91,\ 93,\ 147,\ 273,\ 7203,\ 11419,\ 27979,\
+ 40719,\ 447811,\ 714717675 .
+\]
+\noindent\textup{(3)} For every integer $m\ge1$ there exist three
+infinite sequences of distinct critical lengths. Two have $\dim M=2m$,
+one in $\cN^2$ and one in $\cN^3$. The third consists of mixed lengths
+in $\cN^3$ with $\dim M=2m+1$. Every member satisfies \eqref{eq:test}
+without the complex Schanuel theorem. The set of undamped frequencies
+is constant within each sequence separately.
+
+In all three parts Theorem~\ref{thm:main} thus applies independently
+of the external theorem.
+\end{corollary}
+\begin{proof}
+\textup{(1)} There are no positive frequencies to test.
+
+\noindent\textup{(2)} Section~\ref{sec:finite} verifies all 33 tests
+at the twelve lengths by interval arithmetic.
+
+\noindent\textup{(3)} Appendix~\ref{sec:bases} constructs a base for
+each sequence and verifies \eqref{eq:test} along prime multiples of it.
+\end{proof}
+
+\subsection{Uniform and individual leading coefficients}
+Under \eqref{eq:test}, for each sufficiently small fixed $r>0$ we prove that
+\begin{equation}\label{eq:preview}
+ \lim_{t\to\infty}\sqrt t\sup_{\|u_0\|\le r}\|u(t)\|
+       =C_L\in(0,\infty).
+\end{equation}
+In fact the sets of states $\sqrt t\,u(t)$ obtained from the
+ball converge in Hausdorff distance, with an error $O(t^{-\kappa})$
+for some $\kappa>0$. By Theorem~\ref{thm:envelope} and
+Lemma~\ref{lem:image} their limit
+is the closure of the image of $M$ at time one under a homogeneous
+cubic equation. Its coefficients require only linear boundary
+problems. Formula~\eqref{eq:Jmax} gives a maximization on the
+unit sphere for $C_L$, and \eqref{eq:finite-R} controls the error
+of restricting the initial amplitudes to a ball.
+
+The datum in \eqref{eq:preview} may vary with $t$.
+For fixed data, Theorem~\ref{thm:small-dim} gives all
+limits of $\sqrt t\|u(t)\|$ when $\dim M\le3$. At the first mixed
+length $14\pi$ the limit is zero on the fast graph. The positive
+limits are $3$ (stationary), $259.68466\ldots$ (mixed) and
+$285.67899\ldots$ (oscillatory). The last equals $C_{14\pi}$ by
+Section~\ref{sec:three}. Section~\ref{sec:finite} gives the numerical
+enclosures. In higher dimensions we determine the
+limiting scaled stationary energy when present and realize
+selected limits without classifying all individual motions.
+
+\subsection{Relation to prior work}
+Chu, Coron and Shang \cite[(1.3), Theorem~1.1 and Remark~4.1]{CCS}
+proved local asymptotic stability when the only pair is diagonal,
+with $\|u(t)\|\le\kappa/\sqrt t$ for any $\kappa>3$ on a
+sufficiently small ball depending on $\kappa$.
+Tang, Chu, Shang and Coron \cite[Theorem~1.1 and Remark~3.2]{TCSC}
+treated the two-dimensional center at $2\pi\sqrt{7/3}$.
+They obtained matching upper and lower bounds of order
+$\|u_0\|/\sqrt{1+t\|u_0\|^2}$ on an exponentially attracting
+center manifold.
+
+Nguyen \cite[Theorem~1.1, (1.14)--(1.17)]{Nguyen} established
+the $O(t^{-1/2})$ norm bound if $\dim M=1$ or if $p_ms_m\ne0$
+for every pair indexed by $k\ge l$. In \cite[(1.11)--(1.13)]{Nguyen},
+$p_m$ is the frequency $p$ of \eqref{eq:waves} for that pair and $s_m$
+is a second-harmonic expression compared with our boundary response
+in Section~\ref{sec:input}. The second alternative excludes all
+diagonal pairs.
+The lower bound in \cite[Proposition~1.1]{Nguyen} has different
+quantifiers. For some $c(L)>0$ and each $\epsilon>0$ there exist a
+datum of norm at most $\epsilon$ and a time $t>0$ with
+$\|u(t)\|\ge c(L)\log(t+2)/t$. The fixed-orbit lower estimate
+in \eqref{eq:two-sided} answers the optimality question in
+\cite[Remark~1.5]{Nguyen}.
+
+At $14\pi$ Jin's manuscript \cite[Theorem~1.1]{Jin} states
+$\|u(t)\|\le C(1+t)^{-1/2}$ uniformly for all small data in
+\eqref{eq:kdv} and leaves optimality open.
+Jin uses a periodic correction on $M^\perp$ and verifies that the
+quadratic boundary trace is nonzero at twice the oscillation frequency.
+The energy loss estimate in \cite[Proposition~4.1]{Jin} uses a late
+observation interval to obtain a quartic lower bound. We compare
+boundary traces on consecutive periods. At this length we
+identify the exponential exceptions, prove a matching lower bound
+off the graph, realize the three positive limits and determine the
+uniform optimum.
+
+The endpoint phases in \eqref{eq:phase} differ between $\cN^2$
+and the even-dimensional part of $\cN^3$. Both have the same
+power law off the graph as the mixed part of $\cN^3$.
+The controllability problem of \cite{NX} allows a boundary
+input. For the unforced equation at nearby lengths $L\ne L_0$,
+Niu and Xiang \cite[Theorems~1.4, 1.6 and Remark~1.8]{NXnear}
+study invariant manifolds and the quadratic dependence of the
+exponential rate on the distance to $L_0\in\cN$.
+At the critical length itself the linear rate on $M$ vanishes.
+The slow rate is determined by the quadratic response.
+
+\subsection{The mechanism of dissipation}
+At a fixed critical length the linear frequencies are commensurable.
+We solve the quadratic and cubic forced equations over a common
+period, keeping every resonant projection in the amplitude equation.
+The only resonant quadratic drift changes the common time
+parameter of the rotations. This accounts for the mixed stationary and
+oscillatory resonance noted in \cite[Remark~2.6]{Nguyen}.
+The quadratic boundary trace has a strictly positive mean square
+for each nonzero undamped motion. Indeed the largest occupied
+positive frequency contributes alone at its double. A purely
+stationary motion contributes at frequency zero. The linear evolution
+of the remainder in $M^\perp$ after the polynomial correction can
+produce a trace that partly cancels the quadratic one. Subtracting
+the observations on consecutive periods controls the remainder.
+The error estimate is in $L^2$ of time, the space in which
+the exact energy identity measures the loss.
+
+There are two arithmetic inputs to the proof of nonvanishing.
+For the same $A\in\Q$ and $0\ne B\in\Q$, the cubics $x^3-Ax+B$
+and $x^3-Ax+hB$ cannot both split over $\Q$ if $h=2$ or $3$
+(Proposition~\ref{prop:cubics}). Here $A=3N$ is fixed. We prove this
+on two elliptic quotients for each $h$. We use the complex Schanuel theorem
+\cite[Theorem~1.1]{Schanuel} to distinguish exponential phases
+of nonsplit cubics. Section~\ref{sec:input} states the
+precise imported assertion. For Theorem~\ref{thm:main} its only
+use is to prove nonvanishing at each doubled frequency, with at
+most three arguments at a time. At individual lengths one can
+instead verify these finitely many inequalities directly, as in
+Section~\ref{sec:finite}. The exact
+energy identity then determines the radial part of the cubic
+flow. To realize even unstable limiting amplitudes we solve the
+period recurrence with conditions at both ends of a finite range
+of indices and take a limit.
+
+\noindent\textbf{Organization.}
+Sections~\ref{sec:linear}--\ref{sec:observation} derive the
+quadratic observation and establish \eqref{eq:test} using
+Appendix~\ref{sec:arithmetic} and \cite[Theorem~1.1]{Schanuel}.
+Section~\ref{sec:stability}
+proves the dichotomy. Sections~\ref{sec:sharp}--\ref{sec:actions}
+determine the uniform coefficient, construct rotating profiles and
+treat the first mixed case. Section~\ref{sec:finite} and
+Appendix~\ref{sec:bases} give the independent verifications.
+
+\noindent\textbf{Conventions and notation.}
+We use the complexification of $H$ in spectral calculations, with
+inner product linear in the first variable. A prime on a spatial
+function denotes $\partial_x$. We use $|\cdot|$ for the norm
+induced on $M$ and for Euclidean norms in coordinates.
+We write $a\lesssim b$ if $a\le Cb$ for a positive constant,
+and $a\asymp b$ for bounds in both directions. The constants
+in $O_{u_0}$ may depend on the individual trajectory.

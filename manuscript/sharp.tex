@@ -1,0 +1,276 @@
+\section{The optimal uniform coefficient}\label{sec:sharp}
+The bound \eqref{eq:upper} is uniform over a small ball. To optimize
+its leading constant the initial state can vary with the observation
+time. We show that this optimization is exactly a finite-dimensional
+flow problem with explicitly specified coefficients.
+
+\subsection{Removal of the quadratic rotation}
+Let $\Phi_s$ denote the flow of
+\begin{equation}\label{eq:cubic-flow}
+ \dot a=K_3(a)\quad\text{on } M .
+\end{equation}
+We first work on a bounded time interval with small initial values.
+Since $K_3$ commutes with $R(t)$ and $c(R(t)z)=c(z)$,
+Proposition~\ref{prop:rotation} gives the exact identity
+\begin{equation}\label{eq:factor}
+ Z(s,z)=R\left(s+\tfrac32\int_0^s c(\Phi_v(z))\dd v\right)\Phi_s(z).
+\end{equation}
+In particular, denoting the argument of $R$ at $s=T$ by $\theta(z)$,
+\begin{equation}\label{eq:rotated-map}
+ Z(T,z)=R(\theta(z))\Phi_T(z),\qquad
+ \Phi_T(z)=z+T K_3(z)+O(|z|^5).
+\end{equation}
+
+We will use the energy of the cubic flow itself.
+\begin{lemma}\label{lem:radial}
+For real $z\in M$,
+\begin{equation}\label{eq:radial}
+ 2\ip z{K_3(z)}=-\cD(z).
+\end{equation}
+Consequently \eqref{eq:cubic-flow} is forward complete, and for
+$s\ge0$, $a\ne0$,
+\begin{equation}\label{eq:cubic-bounds}
+ \frac1{|a|^{-2}+D_+s}\le |\Phi_s(a)|^2
+                   \le\frac1{|a|^{-2}+D_-s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The change of coordinates also changes the energy.
+Write $\|W(z)\|^2=|z|^2+J_3(z)+J_4(z)+O(|z|^5)$ in homogeneous
+polynomials. Pairing \eqref{eq:residual} with $2W(z)$ costs
+$O(|z|^5)$ in the energy equation. Along \eqref{eq:model},
+integration by parts therefore gives
+\begin{equation}\label{eq:energy-poly}
+ D(\|W\|^2)(z)\,[A_M z+K_2(z)+K_3(z)]
+     =-|\tr H_2(z)|^2+O(|z|^5).
+\end{equation}
+In degree three this gives $DJ_3(z)A_Mz=0$, since
+$\ip z{K_2(z)}=0$. Thus $DJ_3(z)K_2(z)=0$ by
+\eqref{eq:rotation}. In degree four, average \eqref{eq:energy-poly}
+at $R(t)z$ over a full period. The $DJ_4$ term is a total time
+derivative, and the inner product with $K_3$ is invariant.
+This proves \eqref{eq:radial}. The bounds follow by differentiating
+$|\Phi_s(a)|^{-2}$ and using \eqref{eq:coercive}.
+\end{proof}
+
+Define
+\begin{equation}\label{eq:CL}
+ C_L=\sup_{a\in M}|\Phi_1(a)|.
+\end{equation}
+It is finite and positive, with
+$D_+^{-1/2}\le C_L\le D_-^{-1/2}$. Homogeneity gives
+\begin{equation}\label{eq:scaling}
+ \Phi_s(\alpha a)=\alpha\Phi_{\alpha^2s}(a),\qquad
+ \sup_{a\in M}|\Phi_s(a)|=C_L/\sqrt s\quad(s>0).
+\end{equation}
+
+\subsection{The image of the cubic flow}\label{sec:image}
+We locate the maximum norm on the boundary of the closure of
+$\Phi_1(M)$. Let $\mathbb S$ be the unit sphere of $M$ and
+$\Psi_\tau$ the flow on
+$\mathbb S$ of the tangential vector field
+\begin{equation}\label{eq:angular}
+ U(\xi)=K_3(\xi)+\tfrac12\cD(\xi)\xi.
+\end{equation}
+Tangency follows from \eqref{eq:radial}, and compactness gives a
+flow for all $\tau\in\R$. Define
+\begin{equation}\label{eq:J}
+ J(\xi)=\int_{-\infty}^0
+   \exp\left(-\int_v^0 \cD(\Psi_\sigma\xi)\dd\sigma\right)\dd v,
+ \qquad
+ \cK=\{r\xi:\xi\in\mathbb S,\ 0\le r\le\sqrt{J(\xi)}\}.
+\end{equation}
+Here $1/D_+\le J\le1/D_-$, and truncation at $-A$ has error
+at most $\ee^{-D_-A}/D_-$, uniformly in $\xi$.
+In particular $J$ is continuous. Equivariance gives $J(R(s)\xi)=J(\xi)$.
+Differentiating with respect to the upper endpoint after translating
+the integration variables gives
+\begin{equation}\label{eq:Jdiff}
+ \frac{d}{d\tau}J(\Psi_\tau\xi)=
+             1-\cD(\Psi_\tau\xi)J(\Psi_\tau\xi).
+\end{equation}
+
+\begin{lemma}\label{lem:image}
+The set $\Phi_1(M)$ is the interior of $\cK$ relative to $M$.
+On each ray $\{r\xi:r\ge0\}$, $\xi\in\mathbb S$, the radii in
+$\Phi_1(M)$ form $[0,\sqrt{J(\xi)})$. No finite input attains
+the supremum in \eqref{eq:CL}. The maximum norm on the boundary
+of $\cK$ is $C_L$, with
+\begin{equation}\label{eq:Jmax}
+ C_L^2=\max_{\xi\in\mathbb S}J(\xi).
+\end{equation}
+For $0<\tau<1$,
+\begin{equation}\label{eq:finite-R}
+ \sqrt{1-\tau}\,\cK\subset
+  \Phi_1\left(\left\{a: |a|\le\sqrt{(1-\tau)/(D_-\tau)}\right\}\right)
+  \subset\cK .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $a(s)=\Phi_s(a_0)$ for $a_0\ne0$, $q=|a|^2$, $\xi=a/|a|$,
+and change time by $d\lambda/ds=q$ with $\lambda(0)=0$.
+By homogeneity and \eqref{eq:radial},
+\begin{equation}\label{eq:timechange}
+ \frac{d\xi}{d\lambda}=U(\xi),\qquad
+ \frac{dq}{d\lambda}=-\cD(\xi)q,\qquad
+ \frac{d(sq)}{d\lambda}=1-\cD(\xi)sq.
+\end{equation}
+At $s=1$ the value of $q$ is precisely the integral in \eqref{eq:J}
+truncated at $-\lambda(1)$ with direction $\xi(1)$. Conversely, to
+end with direction $\zeta$ and $\lambda(1)=A>0$, start at
+$\xi(0)=\Psi_{-A}\zeta$. In the new time the direction is
+independent of $q(0)$, and
+\[
+ s(A)=q(0)^{-1}\int_0^A
+       \exp\left(\int_0^v \cD(\Psi_{w-A}\zeta)\dd w\right)\dd v .
+\]
+Choosing $q(0)$ equal to the integral gives $s(A)=1$.
+As $A$ increases from zero to infinity the truncated integral
+in \eqref{eq:J} increases strictly from zero to $J(\zeta)$.
+The zero datum supplies the origin. This proves the image description
+and \eqref{eq:Jmax}. Finally
+$\sqrt{1-\tau}\,\Phi_1(a)=
+\Phi_1(\sqrt{1-\tau}\,\Phi_\tau(a))$ by \eqref{eq:scaling}.
+By \eqref{eq:cubic-bounds} these rescaled inputs lie in the ball
+of \eqref{eq:finite-R}. Its image is compact, so taking closures
+proves the inclusion.
+\end{proof}
+
+\subsection{The rescaled solution sets of the PDE}\label{sec:set}
+We now pass to the original solutions. In addition to convergence
+of the optimal norm, we obtain a limit for the whole rescaled image
+of each small ball. For bounded nonempty subsets of $H$ let $d_H$
+denote the Hausdorff distance, namely the larger of the two suprema
+of point-to-set distances.
+
+For the exact states of Section~\ref{sec:slow} we remove the
+accumulated time shift, which may be unbounded. Using
+\eqref{eq:one-map} and \eqref{eq:rotated-map}, equivariance of
+$\Phi_T$ and orthogonality of $R$, we obtain
+\begin{equation}\label{eq:a-step}
+ \begin{gathered}
+  \vartheta_0=0,\qquad \vartheta_{j+1}=\vartheta_j+\theta(z_j),
+  \qquad a_j=R(-\vartheta_j)z_j,\\
+  a_{j+1}=\Phi_T(a_j)+O(\epsilon(z_j,w_j)).
+ \end{gathered}
+\end{equation}
+The constants are uniform over the initial ball. By
+\eqref{eq:upper} and \eqref{eq:tracking},
+\begin{equation}\label{eq:asize}
+ |a_j|\le C(1+j)^{-1/2},\qquad \|w_j\|\le C(1+j)^{-2}.
+\end{equation}
+
+\begin{theorem}\label{thm:envelope}
+Under \eqref{eq:test} there is $\kappa>0$ such that for every
+fixed sufficiently small
+$r>0$ and all sufficiently large $t$,
+\begin{equation}\label{eq:hausdorff}
+ d_H\left(\{\sqrt t\,u(t):\|u_0\|\le r\},\cK\right)
+                  \le C t^{-\kappa}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:optimal}
+ \lim_{t\to\infty}\sqrt t\sup_{\|u_0\|\le r}\|u(t)\|=C_L .
+\end{equation}
+For every $a\in M$, the data $u_0=W(a/\sqrt{mT})$ give
+$\sqrt{mT}\|u(mT)\|\to |\Phi_1(a)|$ as $m\to\infty$.
+\end{theorem}
+\begin{proof}
+The approximation of the rotated states in \eqref{eq:a-step}
+can be iterated over a time range whose ratio of endpoints grows
+as a small power of the final index.
+
+\paragraph{Step 1. Propagation of the errors.}
+Let $0\le j_0<m$ and $D_0\ge0$ with $j_0+D_0\ge1$. Suppose on
+$j_0\le j\le m$ that
+\begin{equation}\label{eq:dec-comparison}
+ |a_j|\le C_0(j+D_0)^{-1/2},\qquad
+ \|w_j\|\le C_0(j+D_0)^{-2}.
+\end{equation}
+The comparison solution $b_j=\Phi_{(j-j_0)T}(a_{j_0})$
+obeys the same first bound with a possibly larger constant, by
+\eqref{eq:cubic-bounds}. Between $a_j$ and $b_j$ the Lipschitz
+constant of $\Phi_T$ is at most $\exp(C_1/(j+D_0))$, since
+$DK_3(x)=O(|x|^2)$ and the norm decreases. Iteration of
+\eqref{eq:a-step} therefore gives
+\begin{equation}\label{eq:propagation}
+ |a_m-b_m|\le
+ \frac{C}{j_0+D_0}
+       \left(\frac{m+D_0}{j_0+D_0}\right)^{C_1}.
+\end{equation}
+Indeed the errors at step $j$ are $O((j+D_0)^{-2})$ and the sum
+of the logarithms of all the amplification factors is at most
+$C_1(1+\log((m+D_0)/(j_0+D_0)))$.
+
+\paragraph{Step 2. Approximation from above.}
+Take $t=mT+s$, $0\le s<T$, and let $l=\lceil m^{1-\kappa}\rceil$,
+where $0<\kappa<1/2$ will be chosen below.
+For $j_0=l,D_0=0$, \eqref{eq:dec-comparison} follows from
+\eqref{eq:asize}. At time $t$, \eqref{eq:one-state} yields
+\begin{equation}\label{eq:terminal}
+ \sqrt t\,u(t)=R(s+\vartheta_m)\sqrt{mT}\,a_m+O(m^{-1/2}).
+\end{equation}
+By \eqref{eq:propagation} and \eqref{eq:scaling},
+\[
+ \sqrt{mT}\,a_m=\Phi_{1-l/m}(\sqrt{mT}\,a_l)
+           +O\big(m^{-1/2+\kappa(1+C_1)}\big).
+\]
+The main term belongs to $(1-l/m)^{-1/2}\cK$, which is within
+$O(m^{-\kappa})$ of $\cK$. Rotations preserve $\cK$.
+Figure~\ref{fig:radii} compares this enlargement with the contraction
+in \eqref{eq:finite-R} used in Step~3.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/radii}
+\caption{Cubic comparison sets for $\tau=l/m$ in the radial coordinate
+$r/\sqrt{J(\xi)}$, with an open circle at the excluded endpoint.}\label{fig:radii}
+\end{figure}
+
+\paragraph{Step 3. Approximation from below and the phase.}
+Fix $y\in\cK$. By \eqref{eq:finite-R} with $\tau=l/m$ there
+exists $a$ with $|a|\le C\sqrt{m/l}$ such that
+$\Phi_1(a)=\sqrt{1-l/m}\,y$. Consider initial data
+\[
+ u_0(\beta)=W\big(R(\beta)a/\sqrt{mT}\big),\qquad 0\le\beta\le T .
+\]
+Their norms are $O(l^{-1/2})$, so they lie in the given ball for
+all large $m$. We have \eqref{eq:dec-comparison} with $j_0=0$,
+$D_0=l$, uniformly in $\beta$ and $y$. Indeed \eqref{eq:upper}
+gives the first estimate, and \eqref{eq:tracking} with $w_0=0$
+gives $\|w_j\|\le C r_j^4$.
+Equations \eqref{eq:terminal} and \eqref{eq:propagation} now yield
+\[
+ \sqrt t\,u(t;u_0(\beta))
+   =\sqrt{1-l/m}\,R(s+\vartheta_m(\beta)+\beta)y
+           +O\big(m^{-1/2+\kappa(1+C_1)}\big).
+\]
+By \eqref{eq:exact-step} and \eqref{eq:a-step}, the real shift
+$\vartheta_m(\beta)$ depends continuously on $\beta$ and takes
+equal values at $0$ and $T$ since $R(T)=I$.
+Thus $s+\vartheta_m(\beta)+\beta$ is a multiple of $T$
+for some $\beta$. With $C_1$ enlarged to work in both steps, take
+$0<\kappa<1/(2(C_1+2))$. This gives \eqref{eq:hausdorff} and
+\eqref{eq:optimal} by \eqref{eq:Jmax}.
+
+For fixed $a$ and $u_0=W(a/\sqrt{mT})$, \eqref{eq:upper} and
+\eqref{eq:tracking} give \eqref{eq:dec-comparison} with
+$j_0=0$, $D_0=m$. By \eqref{eq:propagation} and \eqref{eq:scaling},
+$\sqrt{mT}\,a_m=\Phi_1(a)+O_a(m^{-1/2})$. Now \eqref{eq:terminal}
+at $s=0$ and orthogonality give the norm limit.
+\end{proof}
+
+\subsection{The leading term on a fixed slow trajectory}\label{sec:individual}
+For a fixed slow solution, the recurrence \eqref{eq:a-step} gives
+an evolution equation in logarithmic time. For $n\ge1$ put
+\begin{equation}\label{eq:logvar}
+ v_n=\sqrt{nT}\,a_n,\qquad F(v)=\tfrac12v+K_3(v).
+\end{equation}
+From \eqref{eq:rotated-map}, \eqref{eq:a-step} and \eqref{eq:asize},
+\begin{equation}\label{eq:log-map}
+ v_{n+1}=v_n+n^{-1}F(v_n)+O(n^{-3/2}).
+\end{equation}
+The autonomous reference equation is $v'=F(v)$.
+Linear interpolation of the $v_n$ at $s=\log n$ gives a bounded path satisfying
+$v'=F(v)+O(\ee^{-s/2})$ almost everywhere, since
+$\log(1+1/n)=1/n+O(n^{-2})$ and $F$ is Lipschitz on bounded sets.

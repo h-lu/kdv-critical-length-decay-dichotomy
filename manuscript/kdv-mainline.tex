@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+% Omit the clock and the path-dependent trailer ID in pdfTeX builds.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Preserve the mathematical symbols when copying large delimiters and
+% operators from the Latin Modern extension font in the PDF.
+\ifdefined\pdfglyphtounicode
+  \pdfgentounicode=1
+  \newcommand{\mapmathsize}[1]{%
+    \pdfglyphtounicode{parenleft#1}{0028}%
+    \pdfglyphtounicode{parenright#1}{0029}%
+    \pdfglyphtounicode{bracketleft#1}{005B}%
+    \pdfglyphtounicode{bracketright#1}{005D}%
+    \pdfglyphtounicode{braceleft#1}{007B}%
+    \pdfglyphtounicode{braceright#1}{007D}%
+    \pdfglyphtounicode{radical#1}{221A}}
+  \mapmathsize{big}\mapmathsize{Big}\mapmathsize{bigg}\mapmathsize{Bigg}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{hatwide}{0302}
+  \pdfglyphtounicode{tildewide}{0303}
+\fi
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{graphicx,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{linkblue}{RGB}{19,74,119}
+\usepackage[colorlinks=true,allcolors=linkblue,bookmarksnumbered=true,
+            pdfencoding=auto,psdextra]{hyperref}
+\hypersetup{pdftitle={A sharp decay dichotomy for the Korteweg–de Vries equation at critical lengths},
+pdfauthor={Haibo Lu},pdfsubject={Nonlinear asymptotic stability, boundary dissipation and resonance}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ol}{\overline}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\Obs}{\mathcal O}
+\newcommand{\fast}{\mathcal W_{\mathrm f}}
+\newcommand{\Bilin}{\mathcal B}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\begin{document}
+\title[Sharp decay of KdV at critical lengths]{A sharp decay dichotomy for the Korteweg--de Vries equation at critical lengths}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\date{}
+\subjclass[2020]{Primary 35Q53, 35B40. Secondary 35B35, 93D20, 11G30}
+\keywords{Korteweg--de Vries equation, critical length, nonlinear stability, boundary dissipation, sharp decay}
+\begin{abstract}
+We consider the real Korteweg--de Vries equation with homogeneous
+Dirichlet and zero right Neumann conditions. Assuming OpenAI's
+external complex Schanuel theorem, we prove a sharp small-data
+dichotomy at every critical length. Exponentially decaying data
+form a local analytic graph in $L^2$. Every other small solution has
+norm comparable to $t^{-1/2}$. Comparing boundary traces over two
+periods gives $\|u_0\|_2^2-\|u(2T)\|_2^2\ge c\|u_0\|_2^4$ for a
+common period $T$ of the undamped linear modes and $c>0$.
+At a fixed critical length it suffices that each undamped oscillatory
+mode produce a nonzero quadratic boundary trace at twice its frequency.
+This test is vacuous for a lone stationary mode. We verify it
+independently for twelve lengths and infinite families in
+every undamped dimension. A cubic flow determines the optimal uniform
+coefficient. At $14\pi$ a stationary direction coexists with one
+oscillatory plane. We classify the three positive limits of
+$\sqrt t\,\|u(t)\|_2$ and realize each with arbitrarily small data.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{linear}
+\input{reduction}
+\input{observation}
+\input{stability}
+\input{sharp}
+\input{profiles}
+\input{actions}
+\input{verification}
+\appendix
+\input{arithmetic}
+\input{bases}
+
+\section*{Declaration of generative AI use}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+
+\input{references}
+\end{document}

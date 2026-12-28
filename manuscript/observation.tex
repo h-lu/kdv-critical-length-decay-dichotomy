@@ -1,0 +1,228 @@
+\section{Which interactions reach the boundary?}\label{sec:observation}
+The trace of \eqref{eq:particular} is zero. Its boundary values,
+however, require a homogeneous correction, and this correction can
+have a nonzero trace. We relate vanishing of this derivative to
+rational splitting of a cubic. For the second harmonic considered
+in \cite[Proposition~3.1]{Nguyen}, we compare the two phase
+conventions after Proposition~\ref{prop:det}.
+
+\subsection{The external input and the doubled response}\label{sec:input}
+We use the complex Schanuel theorem in OpenAI's December 11, 2026
+release \cite[Theorem~1.1]{Schanuel}. For a finite complex tuple
+$(u_j)$ the transcendence degree of $\Q(u_j,\exp u_j:j=1,\ldots,r)$
+is at least $\dim_\Q\operatorname{span}_\Q\{u_1,\ldots,u_r\}$.
+We need the case of rationally linearly independent entries, with
+lower bound $r$. The corresponding Lean declaration is
+\texttt{OAI.NumberTheory.Transcendence.schanuel}
+\cite{FormalSchanuel}.
+The Schanuel section of Sutherland's posted record \cite{Verification}
+reports checks of this external theorem. We have not replayed its
+proof locally. Those checks do not cover the KdV argument.
+
+\begin{lemma}\label{lem:phase}
+Assume the external theorem above. For finitely many algebraic numbers $b_j$, write
+$b_j=c_j+\sum_{\ell=1}^k m_{j\ell}t_\ell$ with $c_j\in\Q$,
+$m_{j\ell}\in\Z$, and $1,t_1,\ldots,t_k$ rationally linearly
+independent and algebraic. Then $\pi$ and all $\exp(2\pi\ii t_\ell)$ are
+algebraically independent over $\ol\Q$. Thus each $\exp(2\pi\ii b_j)$
+is a root of unity times a Laurent monomial in these variables.
+In particular the exponentials for distinct cosets modulo $\Q$
+are linearly independent over $\ol\Q$.
+\end{lemma}
+\begin{proof}
+Such a representation follows by choosing a rational basis containing
+$1$ and dividing the other basis elements by a common denominator.
+Apply the stated theorem to $2\pi\ii,2\pi\ii t_1,\ldots,2\pi\ii t_k$.
+The arguments contribute at most one to the transcendence degree
+and the first exponential equals one. This gives the independence,
+and distinct cosets have distinct exponent vectors.
+\end{proof}
+
+For every $\sigma$ with $\rho^3\sigma\in\Z$ define
+\begin{equation}\label{eq:cubic}
+ C_\sigma(r)=r^3-3Nr+\rho^3\sigma .
+\end{equation}
+We define the interaction response only for sums $\sigma=p+q$
+with $p,q\in\Omega\setminus\{0\}$. For such a sum with
+$\sigma\ne0$ and $\sigma\notin\Omega$ let $h_\sigma$ solve
+\begin{equation}\label{eq:h}
+ h_\sigma'''+h_\sigma'-\ii\sigma h_\sigma=0,\qquad
+ h_\sigma(0)=-1,\quad h_\sigma(L)=-\alpha_\sigma,\quad
+ h_\sigma'(L)=0.
+\end{equation}
+The boundary map on the three-dimensional solution space is
+invertible by Lemma~\ref{lem:modes}. Put
+$\Gamma_\sigma=h_\sigma'(0)$ in this case, and
+$\Gamma_\sigma=0$ for the remaining sums ($\sigma=0$ or $\sigma\in\Omega$).
+By \eqref{eq:particular} and the resonant construction
+in Proposition~\ref{prop:rotation} the coefficient of the
+observation from the ordered pair $(p,q)$ is
+$\Gamma_\sigma d_p d_q/6$.
+
+Write $\beta_p=\Gamma_{2p}d_p^2/6$ for the doubled coefficient.
+We separate the spectral exclusions from the nonvanishing of this
+coefficient.
+\begin{proposition}\label{prop:det}
+For each $p\in\Omega\setminus\{0\}$ neither $C_{2p}$ nor $C_{3p}$
+splits over $\Q$. In particular,
+\begin{equation}\label{eq:noharmonic}
+ 2p,3p\notin\Omega .
+\end{equation}
+For any nonzero sum $\sigma$ of two nonzero signed frequencies,
+splitting of $C_\sigma$ over $\Q$ implies $\Gamma_\sigma=0$.
+Assuming the external complex Schanuel theorem, the converse holds
+as well, and $\beta_p\ne0$ for every $p\in\Omega\setminus\{0\}$.
+\end{proposition}
+\begin{proof}
+For $p\in\Omega\setminus\{0\}$ the roots of $C_p$ are the three
+integers $\rho q_j$ in \eqref{eq:waves}. Proposition~\ref{prop:cubics}
+applied with $A=3N$ and $B=\rho^3p\ne0$ excludes splitting of
+$C_{2p}$ and $C_{3p}$. Every frequency in $\Omega$ has a split
+cubic, so \eqref{eq:noharmonic} follows without a transcendence
+hypothesis.
+
+If $C_\sigma$ splits, its three roots are integers by monicity.
+All are congruent to $-\rho^3\sigma$ modulo three since
+$r^3\equiv r\pmod3$. There are at least two distinct roots as
+$N>0$. The corresponding exponentials
+$\exp(\ii r x/\rho)$ have the common endpoint phase
+$\alpha_\sigma$. As in the proof of Proposition~\ref{prop:rotation},
+a linear combination has the two values in \eqref{eq:h} and
+both derivatives zero. This gives $\Gamma_\sigma=0$,
+including the case of a repeated root.
+
+Suppose $C_\sigma$ does not split. Its roots $r_1,r_2,r_3$
+are distinct, since a repeated root of a rational cubic is rational.
+Also $\sigma\notin\Omega$ by \eqref{eq:waves}. Write
+\begin{equation*}\tag{4.3a}\label{eq:phases}
+ E_j=\exp(2\pi\ii r_j/3),\qquad x_j=E_j/\alpha_\sigma,\qquad
+ A_j=r_{j+2}-r_{j+1}.
+\end{equation*}
+The factor $1/3$ follows from $L/\rho=2\pi/3$.
+The coefficients of $h_\sigma$ in the exponential basis solve
+the system with columns $(1,x_j,r_j x_j)^{\mathsf t}$ and
+right side $(-1,-1,0)^{\mathsf t}$. Put
+\begin{equation*}\tag{4.3b}\label{eq:det-terms}
+ D_\pm^{\,\circ}=\sum_j A_j x_j^{\pm1},\qquad
+ B^{\circ}=\sum_j r_j A_j(x_j+x_j^{-1}).
+\end{equation*}
+Since $x_1x_2x_3=1$, the determinant is $D_-^{\,\circ}$.
+The numerator for coefficient $j$ is
+$-A_j/x_j+r_{j+2}x_{j+2}-r_{j+1}x_{j+1}$.
+Taking the derivative at zero and conjugating gives
+\begin{equation}\label{eq:det}
+ \Gamma_\sigma=-\frac{\ii B^\circ}{\rho D_-^{\,\circ}},
+ \qquad
+ \rho^2|\Gamma_\sigma|^2=
+ \frac{(B^\circ)^2}{D_+^{\,\circ}D_-^{\,\circ}} .
+\end{equation}
+Indeed conjugation permutes the roots and inverts the $x_j$
+after the same permutation. The signs from the cyclic differences
+cancel in the quotient.
+
+We now use the external theorem to prove the converse.
+For an irreducible cubic the six numbers $\pm r_j/3$ are distinct
+modulo $\Q$. A rational sum of two different roots would make the
+third rational. A rational difference $r_i-r_j$ would give a
+quadratic equation over $\Q$ for $r_j$ by subtraction.
+Thus $B^\circ\ne0$ by Lemma~\ref{lem:phase}, since all coefficients
+are nonzero. When there is just one rational root $r_1$, it is
+a nonzero integer with $x_1=1$. The contribution $2r_1 A_1$
+is the only one in the rational coset, and Lemma~\ref{lem:phase} gives
+$B^\circ\ne0$. For one cubic only three arguments of the complex
+Schanuel theorem suffice since $r_1+r_2+r_3=0$.
+
+Thus \eqref{eq:det} gives $\Gamma_\sigma\ne0$ for a nonsplit cubic.
+Applying this to $C_{2p}$ for $p\in\Omega\setminus\{0\}$ gives
+$\Gamma_{2p}\ne0$, hence $\beta_p\ne0$ since $d_p\ne0$.
+\end{proof}
+
+For comparison take $\sigma=2p_m$ with $p_m\ne0$ in the notation of
+\cite[(1.11)--(1.13)]{Nguyen}. The phase $E_j$ in \eqref{eq:phases}
+agrees with the spatial scaling immediately after \cite[(3.22)]{Nguyen}.
+The quotient \eqref{eq:det} uses $x_j=E_j/\alpha_\sigma$.
+In \cite[(1.13)]{Nguyen}, $s_m$ is $\alpha_\sigma^{-1}B^\circ$
+with $B^\circ$ in \eqref{eq:det-terms} evaluated at
+$x'_j=E_j^3/\alpha_\sigma$ in place of $x_j$. Since
+$\alpha_\sigma^3=1$,
+\[
+ \alpha_\sigma^{-1}\big(x'_j+(x'_j)^{-1}\big)
+    =\alpha_\sigma E_j^3+E_j^{-3}.
+\]
+For an integer root this factor is $1+\alpha_\sigma\ne0$.
+In the irreducible case the six signed exponents remain distinct
+modulo $\Q$ after multiplication by three. Thus the same application
+of Lemma~\ref{lem:phase} gives $s_m\ne0$ for every $p_m\ne0$ under
+the external hypothesis, as asked in \cite[Remark~1.5]{Nguyen}.
+
+\subsection{The mixed trace and the full quartic form}\label{sec:quartic}
+It remains to calculate the trace when the two factors are
+$\phi$ and $\psi_p$. This interaction produces both a rotation
+and a loss, and the coefficient of the loss will distinguish
+the limiting amplitudes at $14\pi$.
+
+Assume $0\in\Omega$ and $p\in\Omega_+$. Write $\Delta_p=4-27p^2$,
+the positive discriminant of $x^3-x+p$.
+In the coefficient of $c z_p$ in $H_2$, the resonant projection has
+been subtracted, so the equation has right hand side
+$-(\phi\psi_p)'+\ii\mu_p\psi_p$. The terms involving
+$\exp(\ii q_jx)$ have the particular solution
+\[
+ -\ii\sum_j \frac{a_j(q_j-\mu_p)}{1-3q_j^2}\,x\ee^{\ii q_jx}.
+\]
+All other terms have a particular solution with $L$-periodic
+derivative, since the shifted frequencies $q_j\pm1$ are
+nonresonant integer multiples of $2\pi/L$. Homogeneous solutions
+also have $L$-periodic derivative here. The spatial coefficient of
+$cz_p$ in $H_2$ has derivative zero at $L$. Its derivative at $0$ is therefore
+\begin{equation}\label{eq:mixedtrace}
+ -L\sum_j\frac{q_j a_j(q_j-\mu_p)}{1-3q_j^2}
+   =\frac{L}{\sqrt{\Delta_p}}\sum_j a_j^2q_j(q_j-\mu_p)
+   =\frac{L\sqrt{\Delta_p}}2.
+\end{equation}
+Indeed $(1-3q_j^2)a_j=-\sqrt{\Delta_p}$ in the increasing root
+order, and $\sum a_j^2q_j^2=2$ follows from $\sum q_j^4=2$.
+Now use \eqref{eq:mu-p}.
+
+For the full observation, write $z_{-p}=\ol{z_p}$.
+In the sum below the index $\sigma$ runs over distinct positive
+sums of two nonzero signed frequencies, and the inner sum is ordered.
+\begin{theorem}\label{thm:flux}
+Assume \eqref{eq:test}. With the normalization \eqref{eq:expansion}, the mean square boundary
+trace of the quadratic correction is
+\begin{equation}\label{eq:D}
+ \cD(z)=\frac{X^2}{9}
+ +\sum_{p\in\Omega_+} b_p X Y_p
+ +2\sum_{\sigma>0}\left|
+  \frac{\Gamma_\sigma}{6}
+  \sum_{\substack{p+q=\sigma\\p,q\in\Omega\setminus\{0\}}}
+       d_p d_q z_p z_q\right|^2,
+ \qquad b_p=\frac{4-27p^2}{36}.
+\end{equation}
+There are constants $0<D_-\le D_+<\infty$ such that
+\begin{equation}\label{eq:coercive}
+ D_-|z|^4\le\cD(z)\le D_+|z|^4\qquad(z\in M).
+\end{equation}
+On the subspace supported by a single conjugate pair and the
+stationary mode if present, the last sum in \eqref{eq:D} reduces to
+$\delta_p Y_p^2$, where
+\begin{equation}\label{eq:delta}
+ \delta_p=\frac{|\beta_p|^2}{72L^2}>0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The constant term in $G$ is given by Proposition~\ref{prop:rotation}.
+The mixed terms from \eqref{eq:mixedtrace} occur at $\pm p\in\Omega$.
+At any such frequency $\sigma$ that is also a sum of two nonzero
+signed frequencies, $\Gamma_\sigma=0$. Thus products of two oscillating
+factors contribute nothing at the mixed frequencies.
+Parseval's identity over $[0,T]$ gives \eqref{eq:D},
+including the factor two for each conjugate pair.
+If $z$ has a nonzero oscillating component, let $p$ be the largest
+positive frequency in its support. The coefficient at $2p$ is
+exactly $\beta_p z_p^2\ne0$ by \eqref{eq:test} and $d_p\ne0$.
+Otherwise $\cD(z)=X^2/9$. Compactness of the unit sphere in $M$
+gives \eqref{eq:coercive}, with $D_-,D_+$ the minimum and maximum.
+For a single pair substitute $Y_p=12L|z_p|^2$.
+\end{proof}
+

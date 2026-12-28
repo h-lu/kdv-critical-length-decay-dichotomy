@@ -1,0 +1,180 @@
+\section{Polynomial approximation over one period}\label{sec:reduction}
+The trace in \eqref{eq:energy} vanishes on every linear solution
+$R(t)z$. To find its first nonzero term we solve the forced equations
+on each temporal harmonic. At a resonance we keep the resonant
+projection in the equation for $z$. This permits a periodic
+correction even when the full forced equation has a growing solution.
+
+\subsection{The quadratic and cubic equations}
+Write $A_M=A|_M$. For a homogeneous polynomial $F:M\to H$ expand
+\begin{equation}\label{eq:harmonics}
+ F(R(t)z)=\sum_\sigma \ee^{-\ii\sigma t}F_\sigma(z),\qquad
+ F_\sigma(z)=\frac1T\int_0^T \ee^{\ii\sigma t} F(R(t)z)\dd t ,
+\end{equation}
+where $\sigma$ ranges over the finitely many sums of frequencies
+of the indicated degree. In the complex space let $P_\sigma$ be
+the orthogonal projection onto $\ker(-\ii\sigma-A)$, with value zero
+if $\sigma\notin\Omega$. Define
+\begin{equation}\label{eq:homological}
+ K(z)=\sum_\sigma P_\sigma F_\sigma(z),\qquad
+ H_F(z)=\sum_\sigma(-\ii\sigma-A)^{-1}_{\perp}
+                    (I-P_\sigma)F_\sigma(z),
+\end{equation}
+where the inverse is taken on the orthogonal complement of the
+kernel. On $QH$ it is
+$\int_0^\infty\ee^{\ii\sigma t} S(t)\dd t$ by exponential decay,
+and on the other eigenspaces it is scalar division. In particular
+the inverse maps into $D(A)$. Conjugate terms give real maps on $M$.
+By \eqref{eq:harmonics},
+\begin{equation}\label{eq:homol}
+ K(R(t)z)=R(t)K(z),\qquad
+ D H_F(z) A_Mz-A H_F(z)=F(z)-K(z).
+\end{equation}
+
+We apply \eqref{eq:homological} twice, writing $K_j,H_j$ for the
+two outputs with the following inputs.
+\begin{equation}\label{eq:inputs}
+ F_2(z)=\Bilin(z,z),\qquad
+ F_3(z)=2\Bilin(z,H_2(z))-D H_2(z)K_2(z).
+\end{equation}
+Put $W(z)=z+H_2(z)+H_3(z)$. Locally every state $u$ has unique
+coordinates
+\begin{equation}\label{eq:coords}
+ u=W(z)+w,\qquad z\in M,\quad w\in QH,
+\end{equation}
+since $PW$ has derivative $I$ at zero. For $z$ small denote by
+$Z(s,z)$ the solution on $[0,T]$ of
+\begin{equation}\label{eq:model}
+ \dot Z=A_M Z+K_2(Z)+K_3(Z),\qquad Z(0)=z .
+\end{equation}
+The size restriction ensures $Z(s,z)=R(s)z+O(|z|^2)$ uniformly
+on this interval. Define the boundary functions
+\begin{equation}\label{eq:obs}
+ (\Obs w)(s)=\tr S(s)w,\quad
+ G(z)(s)=\tr H_2(R(s)z),\quad
+ \cD(z)=\frac1T\int_0^T |G(z)(s)|^2\dd s .
+\end{equation}
+The polynomial $\cD$ is homogeneous of degree four, is invariant
+under $R$, and is independent of the period multiple chosen in
+\eqref{eq:B}.
+
+The following estimate measures the error in both the state and
+the quantity which dissipates its energy.
+\begin{lemma}\label{lem:one}
+For small $u_0=W(z)+w$ put
+$\epsilon(z,w)=|z|^4+(|z|+\|w\|)\|w\|$.
+On $[0,T]$ the solution of \eqref{eq:kdv} satisfies
+\begin{align}
+ u(s)&=W(Z(s,z))+S(s)w+O(\epsilon(z,w))\quad\text{in }\cX_T,
+ \label{eq:one-state}\\
+ \tr u&=\Obs w+G(z)
+      +O\big(|z|^3+(|z|+\|w\|)\|w\|\big)
+         \quad\text{in } L^2(0,T).\label{eq:one-trace}
+\end{align}
+If $(z_+,w_+)$ are the coordinates at $T$, then
+\begin{equation}\label{eq:one-map}
+ z_+=Z(T,z)+O(\epsilon(z,w)),\qquad
+ w_+=Bw+O(\epsilon(z,w)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:homol} and \eqref{eq:inputs} the terms of degrees one
+through three cancel in the differential residual. Since the
+coefficients of $H_2,H_3$ belong to $D(A)$, we obtain
+\begin{equation*}\tag{3.10a}\label{eq:residual}
+ DW(z)[A_Mz+K_2(z)+K_3(z)]-AW(z)-\Bilin(W(z),W(z))=O_H(|z|^4).
+\end{equation*}
+We apply \eqref{eq:comparison} with
+$U(s)=W(Z(s,z))$. Since $\tr Z=0$, the trace of $U$ is
+$G(z)+O(|z|^3)$ in $L^2(0,T)$. At the endpoint use the locally
+Lipschitz inverse of $PW$ and $PS(T)w=0$.
+\end{proof}
+
+\subsection{The resonant quadratic term}\label{sec:rotation}
+The quadratic term in \eqref{eq:model} changes the common time
+parameter of the linear rotations. A time shift $\theta$ multiplies
+each $z_p$ by $\ee^{-\ii p\theta}$. The calculation also gives the spatial forcing
+used to evaluate $G$.
+
+For $p>0$ in $\Omega$ set
+\begin{equation}\label{eq:primitive}
+ V_p(x)=\sum_j \frac{a_j}{q_j}\ee^{\ii q_j x},\qquad
+ V_{-p}=-\ol{V_p},\qquad d_p=V_p(0),\quad d_{-p}=-d_p.
+\end{equation}
+Thus $V_p'=\ii\psi_p$ for both signs. Each $d_p$ is nonzero.
+Indeed $d_p=0$ for $p>0$ would give
+$\sum_j a_j(1/q_j,1,q_j)=0$ by \eqref{eq:mode}.
+Multiplying column $j$ by $q_j\ne0$ gives an invertible Vandermonde
+matrix, whereas the $a_j$ are nonzero.
+For any integer multiple $\sigma$ of $\rho^{-3}$ put
+$\alpha_\sigma=\exp(-2\pi\ii\rho^3\sigma/3)$.
+Since $P_{kl}\equiv-(k-l)\pmod 3$, \eqref{eq:waves} gives
+\begin{equation}\label{eq:phase}
+ \ee^{\ii q_j L}=\alpha_p,\qquad
+ V_p(L)=\alpha_p d_p,\qquad
+ \alpha_p\alpha_q=\alpha_{p+q}.
+\end{equation}
+
+\begin{proposition}\label{prop:rotation}
+For every $z\in M$,
+\begin{equation}\label{eq:rotation}
+ K_2(z)=\tfrac32 c(z) A_M z .
+\end{equation}
+If $0\in\Omega$, the time mean of $G(z)$ is $-Lc(z)^2/2$.
+If $0\notin\Omega$ its time mean is zero.
+\end{proposition}
+\begin{proof}
+We distinguish the three possible products in $F_2$.
+
+\paragraph{Two oscillating factors.}
+Let $p,q\in\Omega\setminus\{0\}$, $\sigma=p+q$.
+A particular solution of
+\[
+ (\partial_x^3+\partial_x-\ii\sigma)u=\Bilin(\psi_p,\psi_q)
+\]
+is
+\begin{equation}\label{eq:particular}
+ \chi_{pq}=\tfrac16 V_p V_q .
+\end{equation}
+Indeed for spatial wavenumbers $r,s$ from the two factors
+we have $r+s-(r+s)^3-\sigma=-3rs(r+s)$.
+This verifies \eqref{eq:particular} also when $r+s=0$.
+The endpoint derivatives of $\chi_{pq}$ vanish and its endpoint
+values are $d_pd_q(1,\alpha_\sigma)/6$.
+
+At $\sigma=0$ subtract the constant $\chi_{pq}(0)$. When
+$\sigma\in\Omega\setminus\{0\}$ subtract a linear combination of
+two distinct spatial exponentials for $\sigma$, chosen to have
+value $\chi_{pq}(0)$ and derivative zero at $0$.
+By \eqref{eq:phase} the two conditions at $L$ then hold as well.
+In either case we have a solution in $D(A)$ with left derivative zero.
+The resonant projection of the forcing vanishes by adjointness.
+Subtracting the kernel projection of the solution leaves the trace
+unchanged. Thus these products give no resonant drift and their
+zero harmonic gives no observation.
+
+\paragraph{Two stationary factors.}
+If $0\in\Omega$ then $L=2\pi n$ for an integer $n$. The function
+\begin{equation}\label{eq:w00}
+ w_{00}(x)=\tfrac12(x-L)\sin x+\tfrac1{12}(\cos 2x-1)
+\end{equation}
+belongs to $D(A)$, satisfies $-Aw_{00}=\Bilin(\phi,\phi)$,
+and has $w_{00}'(0)=-L/2$. This gives the asserted mean and again
+the resonant projection is zero.
+
+\paragraph{One stationary and one oscillating factor.}
+Take $p>0$. All $q_j$ are multiples of $1/n$. None of their
+differences has absolute value one. Indeed $k=n$ or $l=n$ in
+$k^2+kl+l^2=3n^2$ implies $k=l=n$, while $k+l=n$ is impossible.
+Thus each shifted exponential $\ee^{\ii(q_j\pm1)x}$ in
+$-(\phi\psi_p)'$ is orthogonal in $L^2(0,L)$ to every
+$\ee^{\ii q_k x}$ in $\psi_p$.
+Thus only $-\psi_p'$ contributes to the projection
+$P_p[-(\phi\psi_p)']=-\ii\mu_p\psi_p$, where
+\begin{equation}\label{eq:mu-p}
+ \mu_p=\frac16\sum_j a_j^2 q_j=\frac32 p.
+\end{equation}
+Here $a_j^2=4-3q_j^2$ and $\sum q_j^3=-3p$.
+Conjugating gives the negative frequency and proves
+\eqref{eq:rotation}.
+\end{proof}

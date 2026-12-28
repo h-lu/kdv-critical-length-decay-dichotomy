@@ -1,0 +1,26 @@
+h=2 compatible (A,B) modulo 5 [(0, 0), (1, 0), (4, 0)]
+h=3 compatible (A,B) modulo 5 [(0, 0), (1, 0), (4, 0)]
+Odd roots with sum 2 modulo 4: constant terms modulo 16 {3: [2, 14], 7: [6, 10], 11: [6, 10], 15: [2, 14]}
+Sextic identities and recurring valuations at 3 verified
+  i=2 valuations=(10,8) next unit=1 mod 4
+  i=3 valuations=(12,8) next unit=3 mod 4
+  i=4 valuations=(15,10) next unit=3 mod 4
+  i=5 valuations=(17,14) next unit=3 mod 4
+Exceptional ratio mod 5 = 2
+h=2 E1  discriminant=944784  points mod 5 (including O)=9
+  M_3 mod 125 = (109, 25)
+  M_9 mod 125 = (14, 100)
+  lambda mod 25 = 10  H mod 25 = 10
+h=2 E2  discriminant=11664  points mod 5 (including O)=9
+  M_3 mod 125 = (45, 89)
+  M_9 mod 125 = (14, 25)
+  lambda mod 25 = 10  H mod 25 = 5
+h=3 E1  discriminant=52242776064  points mod 5 (including O)=9
+  M_3 mod 125 = (56, 100)
+  M_9 mod 125 = (21, 25)
+  lambda mod 25 = 20  H mod 25 = 10
+h=3 E2  discriminant=4586471424  points mod 5 (including O)=9
+  M_3 mod 125 = (60, 31)
+  M_9 mod 125 = (104, 25)
+  lambda mod 25 = 20  H mod 25 = 5
+PASS

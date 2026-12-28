@@ -1,0 +1,98 @@
+\section{Realization of rotating profiles}\label{sec:profiles}
+We construct PDE solutions whose scaled amplitudes approach rotating
+solutions of $v'=F(v)$, even in the presence of expanding or neutral
+directions. Such rotations arise in Section~\ref{sec:onepair} from
+equilibria of the scaled energy equations on a single oscillatory
+plane with the stationary direction included when present.
+
+\begin{theorem}\label{thm:lift}
+Assume \eqref{eq:test}. Let $\mathcal{J}$ be skew-adjoint on the real space $M$ and suppose
+$F(\ee^{s\mathcal{J}}x)=\ee^{s\mathcal{J}}F(x)$ for all $s,x$, with $F$ as in
+\eqref{eq:logvar}. If $h\ne0$ and $F(h)=\mathcal{J}h$, then there are
+arbitrarily small initial states for \eqref{eq:kdv} with
+\begin{equation}\label{eq:actual-profile}
+ \sqrt t\,u(t)=R(\Theta(t))\ee^{\mathcal{J}\log t}h+o(1)
+      \quad\text{in } H
+\end{equation}
+for some real phase $\Theta(t)$. In particular
+$\lim_{t\to\infty}\sqrt t\|u(t)\|=|h|$.
+\end{theorem}
+
+\begin{proof}
+We prescribe the amplitudes at large integer indices and solve for
+small errors in them. The integer $N_0$ below can be taken arbitrarily
+large. Index the state at physical time $(n-N_0)T$ by $n\ge N_0$.
+
+\paragraph{Step 1. A recurrence with bounded errors.}
+For any trial sequence $x_n$ with $|x_n|\le 2|h|+1$, set
+$w_{N_0}=0$, $\vartheta_{N_0}=0$ and construct successively
+\[
+ z_n=(nT)^{-1/2} R(\vartheta_n)x_n,\qquad
+ \vartheta_{n+1}=\vartheta_n+\theta(z_n).
+\]
+We take $w_{n+1}$ to be the $w$ component of \eqref{eq:exact-step}
+at $(z_n,w_n)$. This is the time-$T$ map \eqref{eq:F} in
+\eqref{eq:coords}, continuous by Proposition~\ref{prop:wp}.
+For large $N_0$ we have $\|w_n\|\le C_h n^{-2}$ throughout.
+Indeed \eqref{eq:one-map} gives
+$\|w_{n+1}\|\le b\|w_n\|+C_h' n^{-2}$ for some $b<1$
+as long as $w_n$ is small, and the bound follows by induction
+with $C_h$ sufficiently large.
+We apply the $z$ component of \eqref{eq:exact-step}, rotate back by
+$R(-\vartheta_{n+1})$ and multiply by $\sqrt{(n+1)T}$.
+As in \eqref{eq:log-map}, the condition for consistency is
+\begin{equation}\label{eq:consistency}
+ x_{n+1}=x_n+n^{-1}F(x_n)+e_n(x_{N_0},\ldots,x_n),
+ \qquad |e_n|\le C_h n^{-3/2}.
+\end{equation}
+Each $e_n$ is continuous in the indicated finite list, by construction.
+In particular the estimate holds even for trial sequences that do
+not satisfy \eqref{eq:consistency}.
+
+\paragraph{Step 2. A linear estimate independent of the final index.}
+Put $x_n=\ee^{\mathcal{J}\log(nT)}(h+y_n)$.
+By the equivariance and $F(h)=\mathcal{J}h$, \eqref{eq:consistency} becomes
+\begin{align}
+ y_{n+1}&=(I+D/n)y_n+f_n(y_{N_0},\ldots,y_n),
+          \qquad D=DF(h)-\mathcal{J},\label{eq:y-map}\\
+ |f_n|&\le C_h(n^{-1}|y_n|^2+n^{-3/2})\qquad (|y_j|\le1).
+ \label{eq:y-error}
+\end{align}
+Choose $0<\nu<1/2$ so that no eigenvalue of $D$ has real part
+$-\nu$. On $N_0\le n\le M_0$ consider the equation with $f_n$
+replaced by given vectors $g_n$. On the spectral subspace with
+real parts less than $-\nu$ prescribe zero initial value, and on its
+invariant complement prescribe zero final value. The unique solution
+then satisfies
+\begin{equation}\label{eq:green}
+ \max_{N_0\le n\le M_0} n^\nu |y_n|
+ \le C_D\max_{N_0\le n<M_0} n^{1+\nu}|g_n|.
+\end{equation}
+To see this, the product $\prod_{j=k}^{n-1}(I+D/j)$ for $n\ge k$
+equals $\exp(D\log(n/k)+O_D(1/k))$, with a commuting error,
+by the convergent matrix logarithm for $k$ large. On the first
+subspace its norm is bounded by $C(n/k)^{-\nu-\epsilon}$
+for some $\epsilon>0$, by Jordan form. On the second subspace
+the inverse product is bounded by $C(n/k)^{\nu-\epsilon}$.
+The forward sum is bounded by a constant times
+$n^{-\nu-\epsilon}\sum_{j<n} j^{-1+\epsilon}$ times the right-hand
+maximum in \eqref{eq:green}. The backward sum has the corresponding
+factor $n^{-\nu+\epsilon}\sum_{j\ge n}j^{-1-\epsilon}$.
+These estimates prove \eqref{eq:green}.
+
+\paragraph{Step 3. Passage to an orbit.}
+On the finite-dimensional ball $\max_{N_0\le n\le M_0} n^\nu|y_n|\le1$
+we evaluate $g_n=f_n$ at the trial sequence and solve the linear
+equation. By \eqref{eq:y-error}
+and \eqref{eq:green}, the image has weighted norm at most
+$C(N_0^{-\nu}+N_0^{\nu-1/2})$. For large $N_0$ this continuous
+map has a fixed point by Brouwer's theorem. Take $M_0\to\infty$
+and extract a diagonal subsequence in the finite-dimensional coordinates.
+Continuity for each fixed prefix gives an infinite solution with
+$|y_n|\le n^{-\nu}$. Its reconstructed states obey the exact
+time-$T$ map and have initial norm $O(N_0^{-1/2})$.
+
+At time $t=(n-N_0)T+s$, $0\le s<T$, Lemma~\ref{lem:one} gives
+$u(t)=R(s)z_n+O(n^{-1})$. Since $t/(nT)\to1$, this proves
+\eqref{eq:actual-profile} with $\Theta(t)=s+\vartheta_n$.
+\end{proof}

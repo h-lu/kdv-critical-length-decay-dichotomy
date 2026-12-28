@@ -1,0 +1,177 @@
+\section{Energy loss and the two decay regimes}\label{sec:stability}
+Sections~\ref{sec:stability}--\ref{sec:actions} assume \eqref{eq:test}.
+For every critical length this follows from Proposition~\ref{prop:det}
+with the external hypothesis. At a given length one can instead enclose
+the solutions of \eqref{eq:h} at the positive doubles.
+The spectral exclusions \eqref{eq:noharmonic} used in
+Section~\ref{sec:onepair} follow from Proposition~\ref{prop:cubics}
+alone.
+
+\subsection{Uniform loss over two periods}
+For $u_0=W(z)+w$ as in \eqref{eq:coords}, the stable remainder is
+$w=Qu_0-QW(z)$. Its linear trace $\Obs w$ can partly cancel $G(z)$
+over one period. Two consecutive periods suffice to estimate both terms.
+There are constants
+$k_1,k_2>0$ such that for all sufficiently small data
+\begin{equation}\label{eq:loss}
+ k_1(|z|^4+\|w\|^2)\le
+ \|u_0\|^2-\|u(2T)\|^2\le
+ k_2(|z|^4+\|w\|^2).
+\end{equation}
+Indeed, if $\|u_0\|\le\varepsilon$, the two traces translated
+to $[0,T]$ are
+\begin{equation}\label{eq:traces}
+ \Obs w+G(z),\qquad \Obs Bw+G(z)
+\end{equation}
+up to errors of norm $C\varepsilon(|z|^2+\|w\|)$.
+This follows from \eqref{eq:one-trace} and \eqref{eq:one-map},
+since $R(T)=I$, $z_+=z+O((|z|+\|w\|)^2)$ and $G$ is quadratic.
+Figure~\ref{fig:periods} shows how to estimate $\|w\|$ from the
+difference in \eqref{eq:traces} and then recover the common term $G(z)$.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/periods}
+\caption{Leading boundary traces on consecutive periods, translated
+to $[0,T]$ and measured in $L^2(0,T)$.}\label{fig:periods}
+\end{figure}
+
+The difference of the expressions in \eqref{eq:traces} is
+$\Obs(I-B)w$. By \eqref{eq:lin-energy},
+\[
+ \|\Obs v\|_{L^2(0,T)}^2
+     =\|v\|^2-\|Bv\|^2\ge(1-\|B\|^2)\|v\|^2\qquad(v\in QH).
+\]
+Since $\|(I-B)w\|\ge(1-\|B\|)\|w\|$, the sum of the two norms
+in \eqref{eq:traces} controls $\|w\|$ and thus $\|\Obs w\|_{L^2(0,T)}$.
+It therefore controls $\|G(z)\|_{L^2(0,T)}\ge\sqrt{T D_-}|z|^2$.
+The reverse bound follows by the triangle inequality. Absorption
+of the errors and \eqref{eq:energy} give \eqref{eq:loss}.
+
+For $z=0$ the loss in \eqref{eq:loss} is comparable to
+$\|u_0\|^2$. For general small data,
+$\|u_0\|^4\lesssim |z|^4+\|w\|^4\le |z|^4+\|w\|^2$ by \eqref{eq:coords}.
+Thus, writing $E(t)=\|u(t)\|^2$ and applying \eqref{eq:loss} at time $t$, we have
+$E(t+2T)\le E(t)-k E(t)^2$ for some $k>0$.
+Taking reciprocals while the energy is positive, and using monotonicity
+between endpoints, we obtain
+\begin{equation}\label{eq:upper}
+ E(t)\le\frac{C E(0)}{1+t E(0)}\qquad(t\ge0).
+\end{equation}
+
+\subsection{The exponentially stable manifold}
+To get a lower estimate we first locate the exceptional initial
+states. Let $\mathcal F$ be the time-$T$ solution map. By
+Proposition~\ref{prop:wp} and \eqref{eq:B},
+$D\mathcal F(0)=S(T)=P+BQ$. Thus
+\begin{equation}\label{eq:F}
+ \mathcal F(u)=Pu+BQu+f(u),\qquad f(0)=Df(0)=0,
+\end{equation}
+where $f$ is real analytic near zero. In the coordinates
+\eqref{eq:coords} the exact time step is
+\begin{equation*}\tag{5.4a}\label{eq:exact-step}
+ u_+=\mathcal F(W(z)+w),\qquad
+ z_+=(PW)^{-1}Pu_+,\qquad w_+=Qu_+-QW(z_+).
+\end{equation*}
+
+Fix $\eta\in(\|B\|,1)$, and for $v\in QH$ solve the equations
+\begin{equation}\label{eq:LP}
+ u_n=B^n v+\sum_{j=0}^{n-1} B^{n-1-j}Q f(u_j)
+                    -\sum_{j=n}^\infty P f(u_j),\qquad n\ge0,
+\end{equation}
+in the space with norm $\sup_{n\ge0}\eta^{-n}\|u_n\|$.
+The two summation operators on this space are bounded by geometric
+series. The componentwise map given by $f$ is analytic on a small
+ball, by its convergent power series and $f(0)=0$. The implicit
+function theorem gives a unique small sequence, analytic in $v$,
+with norm at most $C\|v\|$. It satisfies $u_{n+1}=\mathcal F(u_n)$,
+$Qu_0=v$. Consequently
+\begin{equation}\label{eq:fast}
+ \fast=\{v+\gamma(v):v\in QH\text{ near }0\},\qquad
+ \gamma(v)=Pu_0,\quad \gamma(0)=D\gamma(0)=0
+\end{equation}
+is an analytic graph. Every sufficiently small orbit with small
+weighted sequence norm satisfies \eqref{eq:LP}, by summing the
+two recurrence relations. This proves local invariance under the
+whole semiflow, since by monotonicity the weighted norm of any
+time translate does not increase.
+
+For all small data, let
+\[
+ d(u)=Pu-\gamma(Qu),\qquad r(u)=|d(u)|.
+\]
+Near zero $r(u)$ is comparable to the distance to the graph by local
+Lipschitz continuity. Invariance and \eqref{eq:F} give
+\begin{equation}\label{eq:relative}
+ |d(\mathcal F(u))-d(u)|\le C\|u\|r(u).
+\end{equation}
+Indeed the difference on the left before taking norms vanishes
+on the graph and its derivative is $O(\|u\|)$, so one integrates
+along the segment from $Qu+\gamma(Qu)$ to $u$.
+
+\subsection{The slow trajectories}\label{sec:slow}
+For the discrete states $u_n=u(nT)$ put $E_n=E(nT)$,
+$r_n=r(u_n)$ and write $u_n=W(z_n)+w_n$.
+We show that after an initial interval the stable error is of
+fourth order relative to $r_n$.
+
+The coordinate change \eqref{eq:coords} and \eqref{eq:fast} imply
+$|z_n|\le C(r_n+\|w_n\|^2)$ and
+$|r_n-|z_n||\le C(|z_n|^2+\|w_n\|^2)$.
+Choose $b\in(\|B\|,1)$ and $\lambda<1$ sufficiently close to one
+that $b<\lambda^4$. On shrinking the initial ball,
+\eqref{eq:one-map} and \eqref{eq:relative} imply
+\[
+ \|w_{n+1}\|\le b\|w_n\|+C r_n^4,\qquad
+ r_{n+1}\ge\lambda r_n .
+\]
+Iterating the first inequality and using
+$r_j\le\lambda^{j-n}r_n$ for $j\le n$ yields
+\begin{equation}\label{eq:tracking}
+ \|w_n\|\le b^n\|w_0\|+C r_n^4
+         \le C b^n\|u_0\|+C r_n^4 .
+\end{equation}
+If $r_0=0$, \eqref{eq:LP} already gives exponential decay.
+Assume $r_0>0$ and let $n_0$ be the first nonnegative integer with
+$(b/\lambda^4)^{n_0}\|u_0\|\le r_0^4$. Then
+$n_0\le C(1+|\log r_0|)$, and for $n\ge n_0$ we have
+\begin{equation}\label{eq:slow}
+ \|w_n\|\le C r_n^4,\qquad |z_n|=r_n+O(r_n^2),\qquad
+ E_n=r_n^2+O(r_n^3).
+\end{equation}
+For $0\le n\le n_0$ we have $r_0/2\le r_n\le 2r_0$.
+In fact, up to the first exit from these inequalities,
+\eqref{eq:relative} and \eqref{eq:tracking} give
+\[
+ \left|\log(r_n/r_0)\right|
+ \le C\sum_{j<n}\|u_j\|
+ \le C'(n_0 r_0+\|u_0\|).
+\]
+This is less than $\log 2$ on a sufficiently small ball,
+uniformly in the ratio $r_0/\|u_0\|$.
+
+By \eqref{eq:energy}, \eqref{eq:one-trace} and \eqref{eq:slow},
+for $n\ge n_0$ we obtain
+\begin{align}
+ E_n-E_{n+1}&=T\cD(z_n)+O(E_n^{5/2}),\label{eq:en-inc}\\
+ E_{n+1}^{-1}-E_n^{-1}
+   &=T\cD(z_n/|z_n|)+O(\sqrt{E_n}).\label{eq:reciprocal}
+\end{align}
+The increments in \eqref{eq:reciprocal} are bounded above and below
+by positive constants, by \eqref{eq:coercive}. Since
+$E_{n_0}\asymp r_0^2$ and $n_0 r_0^2$ is bounded, summation gives
+$E_n\asymp r_0^2/(1+nT r_0^2)$ for $n\ge n_0$.
+Before $n_0$, $r_n\le C\|u_n\|$ and
+$\|u_n\|\le C(r_n+b^n\|u_0\|)$ yield the remaining bounds in
+\eqref{eq:two-sided}. Monotonicity fills the intervals between sample
+times. This proves Theorem~\ref{thm:main}.
+
+For each fixed slow trajectory the same argument gives a coefficient
+formula. Summing \eqref{eq:reciprocal} and applying \eqref{eq:upper}
+gives, for $m=\lfloor t/T\rfloor\to\infty$,
+\begin{equation}\label{eq:mean-D}
+ \frac1{t E(t)}=
+ \frac1m\sum_{n=n_0}^{m-1}\cD(z_n/|z_n|)+O_{u_0}(t^{-1/2}).
+\end{equation}
+By \eqref{eq:mean-D}, $tE(t)$ has a limit exactly when these averages converge.
+In particular its lower and upper limits lie in $[1/D_+,1/D_-]$.

@@ -1,0 +1,22 @@
+TeX inputs including main 15. Abstract words 150.
+Unique labels 168. Resolved source references 353.
+Cited bibliography entries 18. Included vector figures 2.
+Body margins in mm, left/right/top/bottom = 28/28/25/25.
+PDF SHA-256 2f05c3e7677de0dfb5f9484ba30baeb8b0116535763053f8f75ff32cee9545a8
+Title and author match. 29 unrotated A4 pages, 595.276 x 841.89 bp.
+Bookmarks 42. Named destinations 248. Internal links 389.
+HTTPS annotations 20 for 20 URLs (syntax only).
+Pinned Jin, Schanuel and Lean URLs, the posted record and the Jin index are present.
+Tag targets, adjacent numbers and source reference counts match the printed PDF.
+(3.10a) page 7, destination AMS.1, links 2.
+(4.3a) page 9, destination AMS.5, links 3.
+(4.3b) page 9, destination AMS.6, links 4.
+(5.4a) page 11, destination AMS.7, links 3.
+(8.7a) page 18, destination AMS.14, links 3.
+Linked floats: figure.1 p. 11, figure.2 p. 15, table.1 p. 20
+Full declaration matches the supplied text in both source and PDF.
+Printed page numbers checked on all pages. No blank pages or unresolved marks.
+Word extents in bp from top left (x_min, x_max, y_min, y_max) = 77.352, 518.028, 51.428, 784.525.
+Affiliation and AI disclosure present. No disallowed text control codes.
+31 embedded subset fonts with Unicode tables. No Type 3 or bitmap images.
+Document structure and layout diagnostics complete.

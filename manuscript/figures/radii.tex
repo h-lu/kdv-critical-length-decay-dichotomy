@@ -1,0 +1,28 @@
+% One ray in M. Illustrative choice sqrt(1-tau)=3/4, unit length 60 mm.
+% The guides indicate radii. Only the middle right endpoint is excluded.
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,
+  setname/.style={anchor=east,inner sep=0pt},
+  guide/.style={densely dashed,black!48,line width=.45pt},
+  segment/.style={line width=1.1pt},
+  stage/.style={font=\sffamily\footnotesize\bfseries,anchor=west,
+                text=linkblue,inner sep=0pt}]
+  \node[stage] at (-50,8) {Step 2};
+  \node[stage] at (-50,-8) {Step 3};
+  \node[setname] at (-5,8) {$(1-\tau)^{-1/2}\cK$};
+  \node[setname] at (-5,0) {$\Phi_1(M)$};
+  \node[setname] at (-5,-8) {$\sqrt{1-\tau}\,\cK$};
+  \node at (0,14) {$0$};
+  \node at (45,14) {$\sqrt{1-\tau}$};
+  \node at (60,14) {$1$};
+  \node at (80,14) {$(1-\tau)^{-1/2}$};
+  \draw[guide] (45,10.5) -- (45,-8);
+  \draw[guide] (60,10.5) -- (60,0);
+  \draw[guide] (80,10.5) -- (80,8);
+  \foreach \y/\len in {8/80,-8/45}{
+    \draw[segment,linkblue] (0,\y) -- (\len,\y);
+    \fill[linkblue] (0,\y) circle[radius=.85mm] (\len,\y) circle[radius=.85mm];
+  }
+  \draw[segment] (0,0) -- (60,0);
+  \fill (0,0) circle[radius=.85mm];
+  \draw[fill=white,line width=.85pt] (60,0) circle[radius=.95mm];
+\end{tikzpicture}

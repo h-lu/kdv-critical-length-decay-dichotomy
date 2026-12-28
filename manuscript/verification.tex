@@ -1,0 +1,126 @@
+\section{Direct verification at twelve lengths}\label{sec:finite}
+At a specified length one only needs to test the positive
+frequencies in \eqref{eq:waves}. We give rational bounds for the
+twelve cases in Corollary~\ref{cor:independent}. The calculations
+use the boundary problem itself and do not use
+Lemma~\ref{lem:phase}. For each $N$,
+the pairs are enumerated by testing $4N-3k^2$ for a square
+$(k+2l)^2$ with $1\le l\le k\le\lfloor\sqrt N\rfloor$.
+For $\sigma=2p$ with $p>0$,
+put $t=\rho^3\sigma\in\Z$. In the variable $\xi=x/\rho$ the
+vector $(h,-\ii h_\xi,-h_{\xi\xi})^{\mathsf t}$ in \eqref{eq:h}
+has endpoint matrix
+\[
+ E=\exp\left(\tfrac{2\pi\ii}{3}
+       \begin{pmatrix}0&1&0\\0&0&1\\-t&3N&0\end{pmatrix}\right).
+\]
+The first component of this vector at $\xi=0$ is $h(0)=-1$.
+Solving for the other two components from the right endpoint
+values $h(L)=-\alpha_\sigma$, $h'(L)=0$ yields
+\begin{equation}\label{eq:cramer}
+ |\Gamma_\sigma|^2=
+ \frac{|(E_{11}-\alpha_\sigma)E_{23}-E_{13}E_{21}|^2}
+      {3N|E_{12}E_{23}-E_{13}E_{22}|^2}.
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Strict lower bounds for the minimum of $|\Gamma_{2p}|^2$
+over the $m$ positive frequencies, with $\delta_p$ in place of
+$|\Gamma_{2p}|^2$ at $N=11419$.}\label{tab:tests}
+\begin{tabular}{rrrr@{\qquad\qquad}rrrr}
+\toprule
+ $N$ & $m$ & Method & Bound & $N$ & $m$ & Method & Bound\\
+\midrule
+ 7   & 1 & M & $0.97$  & 7203 &2& M & $0.16$\\
+ 21  & 1 & M & $0.46$  & 11419 &2& M & $0.00016$\\
+ 91  & 2 & M & $0.058$ & 27979 &3& M & $0.013$\\
+ 93  & 1 & R & $1.44$  & 40719 &3& R & $0.0011$\\
+ 147 & 1 & M & $1.90$  & 447811&12& R & $0.014$\\
+ 273 & 2 & M & $0.052$ &714717675&3& R & $0.10$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Method M. Matrix exponential.}
+In the eight M cases we evaluate \eqref{eq:cramer} with outward
+rounding to dyadic endpoints of denominator $2^{4096}$. For $\pi$ we use
+$16\arctan(1/5)-4\arctan(1/239)$, truncating each alternating
+series before its first term of magnitude less than $2^{-4096}$
+and enclosing the remainder by that bound. Cube roots of unity
+use integer square root bounds for $\sqrt3$.
+We divide the exponent matrix by $2^{28}$. Its maximum absolute row
+sum is then below $1/2$ for all these arguments. In the exponential
+series through degree $500$ we enclose each real and imaginary remainder
+by $2^{-500}/501!<2^{-4096}$ and square $28$ times.
+All numerator and denominator intervals in \eqref{eq:cramer} are
+strictly positive. For the conversion to \eqref{eq:delta} we use
+\[
+ \sum_j\frac{a_j}{w-q_j}=\frac{\sum_j a_j q_j^2}{w^3-w+p},
+ \qquad d_p^2=\frac{4-27p^2}{p^2}.
+\]
+Indeed the first identity follows by clearing denominators
+and using $\sum a_j=\sum a_jq_j=0$. Set $w=0$ and square.
+The numerator is a Vandermonde determinant up to sign, so its
+square is the discriminant $4-27p^2$.
+
+At $N=11419$ write $p(k,l)=P_{kl}/\rho^3$ as in \eqref{eq:waves}.
+Evaluating the right side of \eqref{eq:delta} gives
+\[
+ 0.00016023<\delta_{p(70,53)}<0.00016024,\qquad
+ 0.00053014<\delta_{p(77,45)}<0.00053015 .
+\]
+Since $\delta_p=|\Gamma_{2p}|^2d_p^4/(36\cdot72L^2)$ and $d_p\ne0$,
+these bounds verify \eqref{eq:test} at this length.
+At $N=147$ the same
+calculation gives \eqref{eq:147} and encloses the oscillatory
+and mixed limits in \eqref{eq:three} within $10^{-12}$ of
+$285.678992823588$ and $259.684662933446$, respectively.
+
+\paragraph{Method R. Spatial roots.}
+In the four R cases we round outwards to dyadic endpoints
+of denominator $2^{4096}$.
+Solving \eqref{eq:h} directly gives the bounds in Table~\ref{tab:tests}
+for $N=40719$, $447811$ and $714717675$, and a check for $N=93$.
+For $t=\rho^3\sigma>0$ we enclose the unique
+negative root $r$ of \eqref{eq:cubic} by bisection in
+$[-2(1+\lfloor\rho\rfloor),0]$ to width $2^{-300}$.
+The other two roots are $(-r\pm\sqrt{12N-3r^2})/2$.
+For a root $q$ of \eqref{eq:cubic} the physical wavenumber is
+$q/\rho$. We use $\exp(\ii q x/\rho)$ if
+$\operatorname{Im}q\ge0$ and $\exp(\ii q(x-L)/\rho)$ otherwise.
+This bounds the three basis functions in modulus by one.
+With $a(q),b(q)$ the values at $0,L$, respectively, the columns of
+the boundary system are $(a(q),b(q),q b(q))^{\mathsf t}$ and the
+right side is $(-1,-\alpha_\sigma,0)^{\mathsf t}$.
+For the resulting coefficients $w(q)$ we have
+$\Gamma_\sigma=(\ii/\rho)\sum_q q\,a(q)w(q)$.
+Only in $\exp(\pm2\pi\ii q/3)$ do we reduce $\operatorname{Re}q$
+modulo three. The plus sign applies at $L$ for the untranslated
+function, the minus sign at $0$ for the translated one.
+We retain $\operatorname{Im}q$ and use the full
+factor $\ii q/\rho$ for differentiation.
+We halve each complex exponent until the sum of absolute real and
+imaginary parts is at most $1/2$, use the degree-$80$ Taylor
+polynomial with error at most $2^{-80}/81!$, and undo the halvings
+by squaring. The interval enclosures of the squared moduli of the
+boundary determinants and of $\Gamma_{2p}$ all exclude zero.
+
+At $N=93$ the only pair with $k>l$ is $(7,4)$, with $t=1620$.
+For the recorded bound we use the exact roots $r_1=12$ and
+$r_{2,3}=-6\pm3\sqrt{19}$. Since $\alpha_\sigma=1$,
+\eqref{eq:phases} gives $(x_1,x_2,x_3)=(1,w,w^{-1})$ with
+$w=\exp(2\pi\ii r_2/3)$. Substituting \eqref{eq:det-terms}
+into \eqref{eq:det} gives
+\[
+ |\Gamma_{2p}|^2=
+ \frac{r_1^2 A_1^2(1-w)^2}
+ {3N(A_3-A_2w)(A_2-A_3w)} .
+\]
+The quotient and the direct solve using bisection give overlapping intervals.
+
+At $N=447811$ distinct positive pairs give the same sum in
+\eqref{eq:D}, as their frequency numerators satisfy
+$173741632+522756632=230992432+465505832$.
+We test all twelve doubles individually as required by \eqref{eq:test}.
+The 33 tests in Table~\ref{tab:tests} prove Corollary~\ref{cor:independent}(2).

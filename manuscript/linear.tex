@@ -1,0 +1,194 @@
+\section{Energy solutions and the undamped spectrum}\label{sec:linear}
+The boundary derivative in the energy identity is an observation
+in $L^2$ of time. We first construct it for forced linear solutions.
+The same estimates will control the errors in the nonlinear
+approximation.
+
+\subsection{The evolution and its boundary trace}
+Write $A u=-u'-u'''$ on $H=L^2(0,L)$, with
+\[
+ D(A)=\{u\in H^3(0,L): u(0)=u(L)=u'(L)=0\}.
+\]
+On this domain put $\tr u=u'(0)$. Integration by parts gives
+$A^*u=u'+u'''$ with the derivative condition at zero instead of $L$.
+Indeed $u'+u'''\in H$ in distributions implies $u\in H^3$ by
+integrating once and then using $u''+u\in H^1$.
+The same argument and the closed graph theorem identify the graph
+norm on $D(A)$ with an equivalent $H^3$ norm.
+Both operators are dissipative, since
+$2\operatorname{Re}\ip{Au}{u}=-|\tr u|^2$ and the adjoint has
+the analogous loss at $L$. Thus the densely defined closed operator
+$A$ generates a contraction semigroup $S(t)$ by the
+Lumer--Phillips theorem.
+
+For $T>0$ put
+\[
+ \cX_T=C([0,T];H)\cap L^2(0,T;H^1_0(0,L))
+\]
+with the sum norm. The following estimates hold for real and complex data.
+\begin{lemma}\label{lem:linear}
+For $u_0\in H$ and $f\in L^1(0,T;H)$ the mild solution
+$u(t)=S(t)u_0+\int_0^t S(t-s)f(s)\dd s$ belongs to $\cX_T$.
+Its trace $\tr u$, defined by continuous extension, satisfies
+\begin{align}
+ \|u\|_{\cX_T}+\|\tr u\|_{L^2(0,T)}
+ &\le C_T\big(\|u_0\|+\|f\|_{L^1(0,T;H)}\big), \label{eq:forced}\\
+ \|u(t)\|^2+\int_0^t|\tr u(s)|^2\dd s
+ &=\|u_0\|^2+2\operatorname{Re}\int_0^t\ip{f(s)}{u(s)}\dd s .
+ \label{eq:lin-energy}
+\end{align}
+The constants in \eqref{eq:forced} are bounded on bounded time intervals.
+\end{lemma}
+\begin{proof}
+For data in $D(A)$ and smooth forcing, differentiation gives
+\eqref{eq:lin-energy} and
+\[
+ \frac{d}{dt}\int_0^L x|u|^2\dd x
+   =\|u\|^2-3\|u_x\|^2+2\operatorname{Re}\ip{f}{xu}.
+\]
+Integrate and use $\|u\|_{C([0,T];H)}\le\|u_0\|+\|f\|_{L^1(0,T;H)}$.
+The resulting estimate for differences gives the asserted extension
+by density and preserves \eqref{eq:lin-energy}.
+\end{proof}
+
+We use the symmetric bilinear map $\Bilin(u,v)=-\partial_x(uv)/2$.
+The one-dimensional inequality
+$\|u\|_\infty\le C\|u\|^{1/2}\|u_x\|^{1/2}$ gives
+\begin{equation}\label{eq:bil}
+ \|\Bilin(u,v)\|_{L^1(0,T;H)}
+ \le C T^{1/4}\|u\|_{\cX_T}\|v\|_{\cX_T}.
+\end{equation}
+Here we apply H\"older's inequality in time to $uv_x$ and $vu_x$.
+An energy solution of \eqref{eq:kdv} is the mild solution with
+$f=\Bilin(u,u)$ in every $\cX_T$. In particular the right Neumann
+condition is part of the generator.
+
+\begin{proposition}\label{prop:wp}
+Every real $u_0\in H$ determines a unique global energy solution,
+and for all $t\ge0$
+\begin{equation}\label{eq:energy}
+ \|u(t)\|^2+\int_0^t |\tr u(s)|^2\dd s=\|u_0\|^2.
+\end{equation}
+For each fixed $T>0$ the state in $\cX_T$ and the trace in $L^2(0,T)$
+depend locally Lipschitz continuously on $u_0$, and real analytically
+near zero.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:forced} and \eqref{eq:bil} the integral equation is
+a contraction on a ball of radius $2 C_T\|u_0\|$ for a time bounded
+below on bounded sets of data. Uniqueness in the full class follows
+by applying the difference estimate on short subintervals.
+Since $\ip{\Bilin(u,u)}u=0$ for real $u\in H^1_0$, \eqref{eq:lin-energy}
+gives \eqref{eq:energy} and permits indefinite continuation.
+Iterating the contraction estimate on the resulting finite partition
+of $[0,T]$ gives Lipschitz dependence on bounded sets, including the
+trace by \eqref{eq:forced}.
+For fixed $T$ the equation has the form $u-S(\cdot)u_0-\mathcal V(u,u)=0$
+with $\mathcal V$ continuous bilinear. Since $\mathcal V(u,u)$ is
+quadratic, the derivative of the left side in $u$ at zero is the
+identity on $\cX_T$. Analyticity follows from the analytic implicit
+function theorem and the bounded trace map of Lemma~\ref{lem:linear}.
+\end{proof}
+
+We record a consequence for later comparison. Suppose $U$ solves
+$U_t=AU+\Bilin(U,U)+f$ on $[0,T]$ with
+$\|U\|_{\cX_T}+\|u\|_{\cX_T}$ sufficiently small. Put
+$w=u_0-U(0)$ and $v=u-U$. Subtracting the equations and absorbing
+the bilinear difference first gives
+$\|v\|_{\cX_T}\le C_T(\|w\|+\|f\|_{L^1 H})$. A second use of
+\eqref{eq:forced} yields
+\begin{align}
+ &\|v-S(\cdot)w\|_{\cX_T}
+       +\|\tr(v-S(\cdot)w)\|_{L^2(0,T)}\notag\\
+ &\hspace{12mm}\le C_T\left[
+   (\|U\|_{\cX_T}+\|u\|_{\cX_T})\|w\|+\|f\|_{L^1 H}\right].
+ \label{eq:comparison}
+\end{align}
+
+\subsection{The common period and the stable complement}\label{sec:modes}
+We now describe the frequencies which the linear trace misses.
+Rosier's overdetermined eigenvalue problem
+\cite[Lemma~3.5]{Rosier} gives the critical lengths. We give the
+formulas for the forward generator to fix the phases used below.
+
+For $L\in\cN$ let $N=3(L/(2\pi))^2$ and $\rho=\sqrt{3N}$.
+For each ordered positive pair $(k,l)$ with $k^2+kl+l^2=N$ put
+\begin{equation}\label{eq:waves}
+ \begin{split}
+ (q_1,q_2,q_3)&=\rho^{-1}(-2k-l,k-l,k+2l),\\
+ P_{kl}&=(2k+l)(k-l)(k+2l),\qquad p=P_{kl}/\rho^3 .
+ \end{split}
+\end{equation}
+Denote the set of these signed frequencies by $\Omega$, and its
+positive part by $\Omega_+$. For $p>0$ define
+\begin{equation}\label{eq:mode}
+ a_j=q_{j+2}-q_{j+1},\qquad
+ \psi_p(x)=\sum_{j=1}^3 a_j\ee^{\ii q_jx},\qquad
+ \psi_{-p}=\ol{\psi_p},
+\end{equation}
+with cyclic subscripts. For $0\in\Omega$ use $\phi=1-\cos x$.
+
+\begin{lemma}\label{lem:modes}
+The eigenvalues of $A$ on the imaginary axis are the simple
+eigenvalues $-\ii p$, $p\in\Omega$, with eigenfunctions
+\eqref{eq:mode} and $\phi$ at zero. The real span $M$ of the real
+and imaginary parts reduces $S(t)$. Its restriction $R(t)$ to $M$
+is orthogonal with period $T_*=2\pi\rho^3$.
+The orthogonal complement is exponentially stable.
+\end{lemma}
+\begin{proof}
+An eigenfunction $f$ at $-\ii p$ has $f'(0)=0$ by dissipation.
+Its zero extension to the real line satisfies
+$(\partial_x^3+\partial_x-\ii p)f=f''(0)\delta_0-f''(L)\delta_L$.
+Neither second derivative vanishes by ODE uniqueness. Its entire
+Fourier transform therefore has multiplier identity
+\[
+ \ii(\xi-\xi^3-p)\widehat f(\xi)=f''(0)-f''(L)\ee^{-\ii L\xi}.
+\]
+The zeros on the right are simple and have a common imaginary part.
+The three cubic roots are thus distinct and real, since their sum
+is zero. Their consecutive gaps are $2\pi k/L,2\pi l/L$.
+The sum of their pairwise products is $-1$, which gives
+\eqref{eq:waves}. Conversely those three roots satisfy
+$q_j-q_j^3=p$, and the three endpoint phases agree. Since
+$\sum a_j=\sum a_jq_j=0$, \eqref{eq:mode} satisfies all four
+homogeneous boundary conditions. The case $k=l$ gives $\phi$.
+The gaps recover the ordered pair uniquely. The two conditions at
+zero leave one degree of freedom and a contraction has no nontrivial
+Jordan chain on the imaginary axis. Each eigenfunction also belongs
+to $D(A^*)$ with $A^*f=\ii p f$. This proves orthogonality of the
+distinct modes and the reducing property. The period follows from
+$P_{kl}\in\Z$.
+
+For $t>0$ the operator $S(t)$ is compact. Given bounded $u_j$,
+choose $s_j\in[t/3,2t/3]$ with $S(s_j)u_j$ bounded in $H^1_0$
+by \eqref{eq:forced}. Pass to a subsequence on which $s_j$ converges
+and $S(s_j)u_j$ converges in $H$. Strong continuity and contraction
+give convergence at $t$. If the restriction of $S(t)$ to $M^\perp$
+had spectral radius one, it would have a nonzero finite-dimensional
+eigenspace at a multiplier of modulus one. This space is invariant
+under all $S(s)$, and the restricted continuous semigroup is a matrix
+exponential. Its generator would have an imaginary eigenvalue in
+$M^\perp$, a contradiction. The spectral radius formula and
+contraction now give exponential decay.
+\end{proof}
+
+The same argument gives exponential stability of the whole linear
+semigroup when $L\notin\cN$. At a critical length fix a multiple
+$T$ of $T_*$ so large that
+\begin{equation}\label{eq:B}
+ B=S(T)|_{M^\perp},\qquad \|B\|<1/4 .
+\end{equation}
+Use $P,Q$ for the orthogonal projections onto $M,M^\perp$.
+We write $z\in M$ as
+\begin{equation}\label{eq:expansion}
+ z=c\phi+\sum_{p\in\Omega_+}(z_p\psi_p+\ol{z_p}\,\ol{\psi_p}),
+ \qquad
+ |z|^2=X+\sum_{p\in\Omega_+}Y_p,
+ \quad X=\tfrac{3L}2 c^2,\quad Y_p=12L|z_p|^2.
+\end{equation}
+Here and below $c=c(z)$ and $X$ are zero when $0\notin\Omega$,
+and the stationary term is omitted. In fact the exponentials within
+one mode are orthogonal, and $\sum a_j^2=6$ since
+$\sum q_j^2=2$ and $a_j^2=4-3q_j^2$.
+The action of $R(t)$ on $z_p$ is multiplication by $\ee^{-\ii pt}$.

@@ -1,0 +1,25 @@
+% The labels refer to the leading terms of (5.2), in L^2(0,T).
+% The arrows express the order of the two estimates, not time evolution.
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\small,
+  trace/.style={draw=linkblue!82!black,fill=linkblue!4,line width=.55pt,
+    rounded corners=1.4pt,minimum width=43mm,minimum height=11mm,align=center},
+  estimatepanel/.style={draw=black!65,fill=black!2,line width=.55pt,
+    rounded corners=1.4pt,minimum width=43mm,minimum height=23mm,align=center},
+  flow/.style={draw=black!77,line width=.7pt,-{Stealth[length=2mm,width=1.6mm]}},
+  tracelabel/.style={font=\sffamily\footnotesize\bfseries,text=linkblue!85!black}]
+  \node[trace] (a) at (22,7) {$y_1=\Obs w+G(z)$};
+  \node[trace] (b) at (22,-7) {$y_2=\Obs Bw+G(z)$};
+  \node[estimatepanel] (c) at (75,0) {};
+  \node[estimatepanel,fill=orange!6,draw=orange!45!black] (d) at (128,0) {};
+  \node[tracelabel] at (22,16.5) {Leading traces};
+  \node[tracelabel] at (75,16.5) {Subtract the traces};
+  \node[tracelabel] at (128,16.5) {Recover the common term};
+  \node at (75,5) {$y_1-y_2=\Obs(I-B)w$};
+  \node at (75,-5) {$\|w\|\lesssim\|y_1-y_2\|$};
+  \node at (128,5) {$G(z)=y_1-\Obs w$};
+  \node at (128,-5) {$|z|^2\lesssim\|G(z)\|$};
+  \draw[flow] (a.east) -- (c.west |- a.east);
+  \draw[flow] (b.east) -- (c.west |- b.east);
+  \draw[flow] (c.east) -- (d.west);
+\end{tikzpicture}

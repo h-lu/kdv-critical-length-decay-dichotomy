@@ -1,0 +1,273 @@
+\section{Stationary and oscillating components}\label{sec:actions}
+When $0\in\Omega$, the initial value of a spectral observable
+determines the limit of the scaled stationary energy $tX(Pu(t))$.
+We derive the evolution of this observable for the PDE and then
+classify the limiting energies when there is at most one oscillatory
+plane.
+
+\subsection{A scalar test at the stationary frequency}
+Suppose $L=2\pi n$ for an integer $n\ge1$.
+By Zhuo and Liu \cite[\S3, Lemma~3.1]{ZL}, with $a=u/6$ and zero
+forcing in their notation, the $n$th Dirichlet eigenvalue
+of $-\partial_x^2-u/6$ stays equal to $1/4$ if it starts there.
+We fix the spectral parameter at $1/4$. For $u\in H$ define the
+normalized endpoint $\ell(u)$ using the solution $f=f[u]$ of
+\begin{equation}\label{eq:lax}
+ f''+(1/4+u/6)f=0,\qquad f(0)=0,\qquad f'(0)=1,
+ \qquad \ell(u)=\frac{2(-1)^n}L f(L).
+\end{equation}
+Thus $\ell(u)=0$ precisely when $1/4$ is a Dirichlet eigenvalue.
+The Volterra equation
+\[
+ f(x)=2\sin(x/2)-\tfrac13\int_0^x
+      \sin((x-s)/2)u(s) f(s)\dd s
+\]
+gives analytic dependence in $H^2$ near zero, by its Neumann
+series first in $C[0,L]$ and then by the differential equation.
+In particular $\ell(0)=0$ and
+\begin{equation}\label{eq:ell-d}
+ D\ell(0)u=\frac2{3L}\int_0^L u(x)(1-\cos x)\dd x=c(Pu).
+\end{equation}
+
+\begin{lemma}\label{lem:ell}
+Along every sufficiently small energy solution, $t\mapsto\ell(u(t))$
+is locally absolutely continuous with
+$\frac{d}{dt}\ell(u(t))=\tfrac16\tr u(t)\,\ell(u(t))$ almost everywhere.
+In particular,
+\begin{equation}\label{eq:ell-exact}
+ \ell(u(t))=\ell(u_0)\exp\left(\tfrac16\int_0^t\tr u(s)\dd s\right).
+\end{equation}
+If $\ell(u_0)=0$ then $\ell(u(t))=0$ for all $t\ge0$.
+Only when $\ell(u_0)\ne0$ can we write
+$\frac{d}{dt}\log|\ell(u(t))|=\tfrac16\tr u(t)$ almost everywhere.
+For the cubic vector field on $M$ we have
+\begin{equation}\label{eq:stationary-cubic}
+ c(K_3(z))=-\tfrac L{12}c(z)^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $u\in D(A)$ set $a=u/6$. The derivative of $f$ in the direction
+$Au+\Bilin(u,u)$ is
+\begin{equation}\label{eq:lax-derivative}
+ (a'+a'(0)) f-2a f'.
+\end{equation}
+Indeed the expression and its first derivative vanish at zero,
+and applying $\partial_x^2+1/4+a$ to it gives
+$(a'''+a'+6aa')f$. At $L$ it equals $a'(0)f(L)$.
+
+For an energy solution use the forward time averages
+$u^h(t)=h^{-1}\int_t^{t+h}u(s)\dd s$ on any fixed finite interval.
+They belong to $D(A)$ and are continuously differentiable in $H$,
+with
+\[
+ (u^h)_t=Au^h+\Bilin(u^h,u^h)+r_h,\qquad
+ r_h=\Bilin(u,u)^h-\Bilin(u^h,u^h)\to0\quad\text{in }L^1 H.
+\]
+The domain assertion follows by integrating the mild equation,
+and convergence by translation continuity and \eqref{eq:bil}.
+Also $\tr u^h=(\tr u)^h$ by approximation with smooth linear data
+and forcing. Indeed for fixed $h$ the averages of those approximants
+converge in the graph norm by the integrated equation.
+Apply the chain rule and \eqref{eq:lax-derivative} to $u^h$.
+The integral of $D\ell(u^h)r_h$ tends to zero by local boundedness,
+and the averaged traces converge in $L^2$. Passing to the limit
+in the integral identity gives the asserted differential equation
+for the endpoint. Its solution is \eqref{eq:ell-exact} on both branches.
+
+For \eqref{eq:stationary-cubic} apply the differential identity
+from \eqref{eq:lax-derivative} to $W(z)$. Put
+$\ell(W(z))=c(z)+L_2(z)+L_3(z)+O(|z|^4)$ with homogeneous $L_j$.
+By \eqref{eq:residual} and local boundedness of $D\ell$,
+\[
+ D(\ell\circ W)(z)[A_Mz+K_2(z)+K_3(z)]
+       =\tfrac16 c(z)\tr H_2(z)+O(|z|^4).
+\]
+In degree two, $DL_2(z) A_Mz=0$ since $c(K_2(z))=0$.
+Hence $DL_2(z)K_2(z)=0$. In degree three average along $R(t)z$.
+The derivative of $L_3$ integrates to zero and Proposition~\ref{prop:rotation}
+gives \eqref{eq:stationary-cubic}.
+\end{proof}
+
+By \eqref{eq:stationary-cubic}, $X$ satisfies $\dot X=-X^2/9$
+under the cubic flow \eqref{eq:cubic-flow}. For the PDE,
+$c(Pu)$ is the linearization of $\ell$ at zero by \eqref{eq:ell-d}.
+We use the exact endpoint law \eqref{eq:ell-exact} to determine
+the limit of $tX(Pu(t))$.
+\begin{proposition}\label{prop:X}
+For small data, if $0\in\Omega$, then
+\begin{equation}\label{eq:Xlimit}
+ t X(Pu(t))=X_*+O_{u_0}(t^{-1/2}),\qquad
+ X_*=\begin{cases}0&\ell(u_0)=0,\\9&\ell(u_0)\ne0.\end{cases}
+\end{equation}
+When $0\in\Omega$, every fast trajectory has $\ell(u_0)=0$.
+If $0\notin\Omega$ use $X_*=0$ throughout.
+\end{proposition}
+\begin{proof}
+The trace on a fast trajectory is integrable on the half-line by
+\eqref{eq:forced}, \eqref{eq:bil} and the exponential bound on
+successive periods. Thus \eqref{eq:ell-exact} and convergence to zero
+give $\ell(u_0)=0$. On this invariant level, \eqref{eq:ell-d}
+and analyticity give $|c(Pu(t))|\le C\|u(t)\|^2$. This quadratic
+bound suffices for \eqref{eq:Xlimit} by \eqref{eq:upper}, without
+requiring the stationary projection to vanish at finite times.
+
+If $\ell(u_0)\ne0$, then $B_j=3L\ell(u_j)^2/2>0$ for every $j$
+by \eqref{eq:ell-exact}.
+By \eqref{eq:one-trace}, \eqref{eq:asize}, the mean in
+Proposition~\ref{prop:rotation} and
+$\ell(u_j)=c(z_j)+O(j^{-1})$, we have
+\[
+ B_{j+1}=B_j\exp(-T B_j/9+\epsilon_j),\qquad
+ B_j=O(j^{-1}),\qquad \epsilon_j=O(j^{-3/2}).
+\]
+Set $S_j=\sum_{k\ge j}\epsilon_k$ and $A_j=B_j\exp(S_j)$.
+Then $A_{j+1}=A_j\exp(-T B_j/9)$, so
+$A_{j+1}^{-1}-A_j^{-1}=T/9+O(j^{-1/2})$.
+Summation gives $jT B_j=9+O_{u_0}(j^{-1/2})$.
+On the intervening interval \eqref{eq:one-state} and
+\eqref{eq:asize} give $c(Pu(jT+s))=c(z_j)+O(j^{-1})$.
+This proves \eqref{eq:Xlimit}.
+\end{proof}
+
+\subsection{Profiles supported on one oscillatory pair}\label{sec:onepair}
+For each $p\in\Omega_+$ let $M_p$ be the plane generated by
+$\operatorname{Re}\psi_p,\operatorname{Im}\psi_p$, enlarged by
+$\R\phi$ if $0\in\Omega$. The only possible frequencies outside
+$\{0,\pm p\}$ from a cubic on this subspace are $\pm2p$ and $\pm3p$.
+They are absent by \eqref{eq:noharmonic}, independently of the
+external theorem. If $0\notin\Omega$ a sum
+of three signed copies of $p$ cannot be zero. Thus $M_p$ is invariant
+under \eqref{eq:cubic-flow}. The radial identity \eqref{eq:radial}
+and Lemma~\ref{lem:ell} give on $M_p$
+\begin{equation}\label{eq:XY}
+ \dot X=-X^2/9,\qquad
+ \dot Y_p=-b_p X Y_p-\delta_p Y_p^2 .
+\end{equation}
+Here $0<b_p<1/9$ for every $p\in\Omega_+$.
+
+In $v'=F(v)$ the term $v/2$ in \eqref{eq:logvar} contributes
+$X$ and $Y_p$ since both energies are quadratic. Thus on $M_p$
+the scaled equations in logarithmic time $s$ are
+\begin{equation*}\tag{8.7a}\label{eq:scaled-XY}
+ X'=X(1-X/9),\qquad Y_p'=Y_p(1-b_pX-\delta_p Y_p).
+\end{equation*}
+If $0\notin\Omega$, set $X=0$ and omit its equation in
+\eqref{eq:XY} and \eqref{eq:scaled-XY}.
+The nonzero equilibrium pairs of \eqref{eq:scaled-XY} are
+\begin{equation}\label{eq:onepair-values}
+ (0,1/\delta_p),\qquad (9,0),\qquad
+ \big(9,(1-9b_p)/\delta_p\big),
+\end{equation}
+where the last two require $0\in\Omega$. For each pair in
+\eqref{eq:onepair-values} there are arbitrarily small PDE data for
+which $(tX(Pu(t)),tY_p(Pu(t)))$ tends to that pair and
+$tY_q(Pu(t))\to0$ for every $q\in\Omega_+\setminus\{p\}$.
+Indeed choose $h\in M_p$ with those energies. By
+\eqref{eq:stationary-cubic} the stationary component of $F(h)$
+vanishes. The oscillatory component is tangent to its circle,
+so $F(h)=\sigma A_M h$ for some $\sigma\in\R$. This also holds for
+the stationary axis alone, since its image is fixed by $R$.
+Theorem~\ref{thm:lift} applies with $\mathcal{J}=\sigma A_M$,
+and both rotations in \eqref{eq:actual-profile} preserve the modal
+energies. In dimension one the theorem gives the stationary profile
+directly. In particular, when both kinds of mode are present,
+$X_*=9$ in \eqref{eq:Xlimit} allows both the stationary and the
+mixed limits in \eqref{eq:onepair-values}.
+
+\subsection{Individual limits through dimension three}
+In these dimensions there is at most one oscillatory plane. Once
+the stationary limit is known, a scalar equation suffices to determine
+the limiting oscillatory energy.
+
+\begin{theorem}\label{thm:small-dim}
+Under \eqref{eq:test}, if $\dim M\le3$ then $\sqrt t\|u(t)\|$
+converges for each small solution. On slow trajectories its possible
+limits in dimensions one and two are respectively $3$ and
+$\delta_p^{-1/2}$. Each is also the uniform coefficient $C_L$ in
+its dimension. In dimension three the positive limits are the
+square roots of the sums of the coordinates in
+\eqref{eq:onepair-values}. All the listed limits occur for
+arbitrarily small data.
+\end{theorem}
+\begin{proof}
+Consider a slow trajectory. In dimension one, \eqref{eq:terminal}
+and \eqref{eq:Xlimit} give the result since the lower estimate
+\eqref{eq:two-sided} excludes zero. Otherwise let $v(s)$ be the
+interpolation following \eqref{eq:log-map}. From \eqref{eq:terminal}
+and rotation invariance, for $nT\le t<(n+1)T$ we have
+\[
+ t\|u(t)\|^2=X(v_n)+Y_p(v_n)+O(n^{-1/2}),\qquad
+ X(v_n)=X_*+O_{u_0}(n^{-1/2}).
+\]
+The latter estimate also holds along the interpolation with error
+$O_{u_0}(\ee^{-s/2})$ by \eqref{eq:log-map}.
+The function $V(s)=Y_p(v(s))$ is bounded and nonnegative.
+Since $DY_p$ is bounded along the path, \eqref{eq:scaled-XY} and
+the interpolation estimate after \eqref{eq:log-map} give almost everywhere
+\[
+ V'=V(g-\delta_p V)+O_{u_0}(\ee^{-s/2}),\qquad
+ g=1-b_pX_*>0 .
+\]
+On any closed interval in $(0,g/\delta_p)$ or $(g/\delta_p,\infty)$
+the derivative eventually has a strict fixed sign bounded away
+from zero while $V$ lies there. Two different limit points would
+force crossings in both directions through such an interval between
+them. The same derivative bound implies that the limit is a zero of
+$V(g-\delta_p V)$, hence either $0$ or $g/\delta_p$.
+By \eqref{eq:two-sided} the two limiting energies cannot both vanish
+on a slow orbit. Section~\ref{sec:onepair} realizes the resulting
+possibilities by Theorem~\ref{thm:lift}.
+In dimensions one and two $\cD$ is constant on the unit
+sphere by \eqref{eq:D}, so \eqref{eq:J}--\eqref{eq:Jmax} give the
+claimed uniform coefficients.
+\end{proof}
+
+\subsection{The first mixed length and its uniform coefficient}\label{sec:three}
+If $\dim M=3$, write $b=b_p$, $\delta=\delta_p$ for the unique
+positive frequency $p$, and set $\eta=9b\in(0,1)$.
+By Theorem~\ref{thm:small-dim}, the possible limits of
+$\sqrt t\|u(t)\|$ on slow solutions are
+\begin{equation}\label{eq:three}
+ 3,\qquad \delta^{-1/2},\qquad
+ \sqrt{9+(1-\eta)/\delta}.
+\end{equation}
+The optimization over initial data in Theorem~\ref{thm:envelope}
+can be reduced to an interval. In fact
+\begin{equation}\label{eq:three-opt}
+ C_L^2=\max_{0\le q\le1}
+ \left(9q+\frac{(1-\eta)q}{\delta[1-(1-q)^{1-\eta}]}\right)
+\end{equation}
+with value $1/\delta$ at $q=0$ in the expression being maximized.
+To see this, set $X(0)=9x$ in \eqref{eq:XY}.
+Then $X(t)=9x/(1+xt)$, and for positive $Y=Y_p$,
+\[
+ Y(1)^{-1}=(1+x)^\eta
+       \left(Y(0)^{-1}+\delta\int_0^1(1+xt)^{-\eta}\dd t\right).
+\]
+Taking the supremum over $Y(0)$ and setting $q=x/(1+x)$ gives
+\eqref{eq:three-opt} by continuity. The maximum is at $q=0$
+if $2\delta\le b$, and otherwise at the unique interior critical
+point. Indeed the second term equals $1/(\delta I(q))$ with
+$I(q)=\int_0^1(1-qt)^{-\eta}\dd t$.
+Cauchy--Schwarz gives $2I'^2\le 2\eta I I''/(1+\eta)< I I''$
+in the interior. The expression is strictly concave, with initial
+derivative $9-\eta/(2\delta)$ and final derivative $-\infty$.
+
+At $14\pi$ the equation for the pairs is $k^2+kl+l^2=147$.
+For $1\le l\le k$ we have $l\le7$ and $(2k+l)^2=588-3l^2$.
+The squares occur at $l=2,7$, giving $(11,2),(7,7)$.
+With $(2,11)$ these exhaust the ordered pairs. This is the first
+odd dimension greater than one as $L$ increases \mbox{\cite[end of \S2]{ZL}}. Indeed at
+$L=2\pi n$ any off-diagonal pair has $k-l=3j>0$ after ordering,
+and $(k+l)^2+3j^2=4n^2$, $k+l>3j$. For $n\le6$ one has
+$j\le3$, and $(2n-k-l)(2n+k+l)=3j^2$ gives no such pair.
+Here $p=120/343$, and the bounds in Section~\ref{sec:finite} give
+\begin{equation}\label{eq:147}
+ 0.01931262<b<0.01931263,\qquad
+ 0.00001225302<\delta<0.00001225303.
+\end{equation}
+Thus $C_{14\pi}=\delta^{-1/2}$. The limit $3$ is attained with
+$\ell(u_0)\ne0$ and vanishing limiting oscillatory energy.
+The other two limits in \eqref{eq:three} occur respectively with
+$\ell(u_0)=0$ and $\ell(u_0)\ne0$, the latter with both components
+present at leading order.

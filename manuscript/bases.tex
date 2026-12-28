@@ -1,0 +1,249 @@
+\section{Infinite families without the transcendence input}\label{sec:bases}
+For each sequence in Corollary~\ref{cor:independent}(3) we choose
+a base length at which selected real roots of the doubled cubics
+are rationally independent together with $1$. We select two roots
+from each real triple and the single real root from every other
+triple. Suitable prime multiples preserve the undamped frequencies
+while varying the endpoint phases, so that \eqref{eq:test} holds
+simultaneously at all positive frequencies.
+
+\subsection{Representations of \texorpdfstring{$p^n$ and $3p^n$}{p\string^n and 3p\string^n}}
+Let $\omega=\exp(\ii\pi/3)$. In the Euclidean ring $\Z[\omega]$
+the norm of $k+l\omega$ is $k^2+kl+l^2$ and
+\begin{equation}\label{eq:real-cube}
+ 2\operatorname{Re}\big[(k+l\omega)^3\big]=(2k+l)(k-l)(k+2l).
+\end{equation}
+For a prime $p\equiv1\bmod 3$ choose $\alpha=a+b\omega$ of
+norm $p$, with argument $\theta$ in $(0,\pi/3)$. Indeed
+$X^2-X+1$ has two distinct roots modulo $p$, so $p$ splits
+as the product of two nonassociate conjugate primes.
+The prime $3$ is ramified with factor $1+\omega$ of norm $3$.
+
+Choose $N=e p^n$ with
+\begin{equation}\label{eq:bases}
+ (e,n)=(1,2m-1),\quad(3,2m-1),\quad(3,2m)
+\end{equation}
+for $m\ge1$. These choices give lengths in $\cN^2$, the
+even-dimensional part of $\cN^3$ and the mixed part of $\cN^3$,
+respectively. In the order of \eqref{eq:bases} the dimensions are
+$2m,2m,2m+1$, as in Corollary~\ref{cor:independent}(3).
+Let $\beta=1$ when $e=1$ and $\beta=1+\omega$ when $e=3$.
+Up to multiplication by a unit and conjugation, all elements
+of norm $N$ are
+\begin{equation}\label{eq:factorization}
+ z_j=\beta\alpha^{(n+j)/2}\ol\alpha^{(n-j)/2},\qquad
+ j=n,n-2,\ldots\ge0 .
+\end{equation}
+For $j>0$ a point and its conjugate are nonassociate by unique
+factorization. Thus neither lies on a sector edge or diagonal,
+since on such a line a point is associate to its conjugate.
+Each gives one representative with argument strictly between
+$0$ and $\pi/3$ after multiplication by a unit. These correspond
+to one pair and its reverse. The index $j=0$ occurs only in
+the last case and gives the diagonal pair. This proves the
+dimension and class claims.
+
+The signed numerators of the nonzero frequencies are
+$\pm 2\operatorname{Re}(z_j^3)$. Divided by $2N^{3/2}$ these
+are, up to sign, $\cos(3j\theta)$ if $e=1$ and
+$\sin(3j\theta)$ if $e=3$.
+We choose the prime so that the cubics
+\begin{equation}\label{eq:desired-cubics}
+ R^3-3NR+t,\qquad t=2\rho^3 p_i,\quad p_i\in\Omega_+,
+\end{equation}
+are irreducible over $\Q$ with nonsquare discriminants in pairwise
+different square classes. Taking either sign of a numerator merely
+negates the roots.
+
+\subsection{Irreducibility and discriminant square classes before specialization}
+To vary the split prime, treat $\xi=a/b$ as an indeterminate,
+replacing $\alpha$ by $\xi+\omega$ in \eqref{eq:factorization}.
+This divides $N$ by $b^{2n}$ and each numerator by $b^{3n}$.
+It amounts to scaling the roots in \eqref{eq:desired-cubics} by
+$b^{-n}$ and does not change any square class after specialization.
+All these coefficients are in $\Q(\xi)$, since
+$2\operatorname{Re}(z_j^3)$ is the sum of the conjugate expressions.
+
+We pass to $\C(w)$ by setting $w^2=(\xi+\omega)/(\xi+\ol\omega)$.
+This field contains $\xi$ and the square root
+$\sqrt{\xi^2+\xi+1}=w(\xi+\ol\omega)$.
+In this field the normalized trigonometric expressions are
+Laurent polynomials with $w$ in place of $\exp(\ii\theta)$.
+For the rescaled cubics in \eqref{eq:desired-cubics} put
+\[
+ N'=N/b^{2n}=e(\xi^2+\xi+1)^n,\qquad
+ t'=t/b^{3n},\qquad R=\sqrt{N'}\,X .
+\]
+Dividing $R^3-3N'R+t'$ by $(N')^{3/2}$ gives the polynomial
+\begin{equation}\label{eq:laurent}
+ X^3-3X+F(w).
+\end{equation}
+Here $F(w)=t'/(N')^{3/2}$. For $e=1$ all $j$ are odd, so
+replacing $w$ by $\ii w$ changes
+all cosines to sines up to signs. Thus the list of $F$, up to sign,
+is
+\[
+ F_k(w)=2(w^k-w^{-k})/\ii,\qquad k=3j,\quad j>0 .
+\]
+The change of variable is common to the whole list.
+
+\begin{lemma}\label{lem:laurent}
+The cubics \eqref{eq:laurent} are irreducible over $\C(w)$.
+The elements $F^2-4$ are nonsquares, with different square classes
+for distinct $F$ up to sign.
+\end{lemma}
+\begin{proof}
+A rational root $R$ must be a Laurent polynomial by integrality.
+Its highest and lowest exponents are $k/3$ and $-k/3$.
+Write its leading coefficient as $c$ and set
+$R_0=c w^{k/3}+c^{-1}w^{-k/3}$. Then
+$R_0^3-3R_0=c^3 w^k+c^{-3}w^{-k}$.
+The leading term agrees with that of $-F_k$, but the other
+term cannot agree since the product of the outer coefficients
+of $F_k$ is four. Thus $R\ne R_0$, and
+\[
+ (R-R_0)(R^2+RR_0+R_0^2-3)=-F_k-(R_0^3-3R_0)
+\]
+is impossible. The left side has highest exponent at least $k/3$
+since the second factor has leading term $3c^2w^{2k/3}$. The
+right side has highest exponent $-k$.
+
+For the square classes, observe that
+\[
+ F_k^2-4=-4w^{-2k}(w^{4k}-w^{2k}+1).
+\]
+Each of the two distinct nonzero roots of $y^2-y+1$ has $2k$
+simple preimages under $y=w^{2k}$. The only poles are at zero
+and infinity, both of order $2k$. Thus $F_k^2-4$ has odd order
+at exactly $4k$ points of the projective line. Multiplication
+by a square in $\C(w)^\times$ preserves the set of such points.
+Since $4k>0$ and the counts differ for distinct $k$, these elements
+are nonsquares in pairwise distinct square classes.
+\end{proof}
+
+\subsection{Specialization at split primes}
+The discriminant of \eqref{eq:laurent} is $-27(F^2-4)$.
+By Lemma~\ref{lem:laurent} the original cubic polynomials over
+$\Q(\xi)$ and the quadratic equations obtained by adjoining
+a square root of any discriminant or product of two distinct
+discriminants are irreducible even over $\C(\xi)$.
+Indeed a factorization would persist in $\C(w)$.
+
+For a reduced fraction put $\operatorname{ht}(a/b)=\max(|a|,|b|)$.
+Fix an absolutely irreducible curve over $\Q$ with a map to
+$\mathbb P^1$ over $\Q$ of degree at least two. By
+\cite[Proposition~3.4.2]{Serre}, its rational points have only
+$O(H)$ distinct images of height at most $H$. We apply this bound
+to the finite list of cubic and quadratic covers just obtained. We may discard
+the finitely many branch values, poles and singular images.
+Since a reducible cubic has a rational root, there are only
+$O(H)$ exceptional values to height $H$. By the prime number
+theorem in arithmetic progressions there are
+$\gg H^2/\log H$ primes $p\le H^2$ congruent to one modulo three.
+Each provides coprime positive $a,b\le H$, and different primes
+give different reduced fractions. Thus for infinitely many bases
+the cubics \eqref{eq:desired-cubics} are irreducible over $\Q$
+and their discriminants are nonsquares in pairwise distinct square classes.
+
+For any such base, the rational spans of the three roots for the
+different cubics in \eqref{eq:desired-cubics}, together with
+$\Q$ itself, form a direct sum. To see this, use the Galois group
+of the compositum of the splitting fields. On each triple it
+induces $S_3$ by irreducibility and the nonsquare discriminant.
+The map from the rational permutation representation to the
+span of the roots annihilates the constants and is nonzero.
+On the sum-zero plane it is injective since this plane is
+irreducible under $S_3$. The determinant on that plane is the
+sign character, corresponding to the square root of the
+discriminant. These characters are distinct because the square
+classes are distinct. Thus the planes and the trivial representation
+are pairwise nonisomorphic irreducibles and their sum is direct,
+by complete reducibility in characteristic zero.
+In particular one may take two roots from every real triple and
+the single real root from every other triple to obtain a list
+$r_1,\ldots,r_d$ such that $1,r_1,\ldots,r_d$ are rationally
+linearly independent.
+
+\subsection{From real phases to the interaction coefficients}
+Fix one such base $N$ and put $\rho_\circ=\sqrt{3N}$,
+$L_\circ=2\pi\rho_\circ/3$. Let $q$ tend to infinity through primes congruent to two modulo
+three. Such primes are inert in $\Z[\omega]$, so every element
+of norm $q^2 N$ is divisible by $q$. Thus the positive pairs
+are exactly the old pairs multiplied by $q$, with $\rho$ multiplied
+by $q$ and every frequency unchanged. In \eqref{eq:desired-cubics}
+the roots are multiplied by $q$ and the integer $t$ by $q^3$.
+Consequently the endpoint parameter $\alpha_\sigma$ at the new
+length is constant along this progression of primes.
+
+For the selected roots $\mathbf r=(r_1,\ldots,r_d)$ the phases
+$\exp(2\pi\ii q r_j/3)$ are jointly equidistributed
+on the $d$-torus. Indeed we use Vinogradov's theorem in the form
+\[
+ \sum_{\substack{p\le X\\p\ \mathrm{prime}}}
+          \exp(2\pi\ii p\theta)=o(X/\log X)
+             \qquad(\theta\in\R\setminus\Q)
+\]
+recorded in \cite[\S2, following (5)]{ST}.
+For a nonzero integer vector $h$, the three numbers
+$(h\cdot\mathbf r+b)/3$, $b=0,1,2$, are irrational.
+Expanding the indicator of the desired residue class into the
+three additive characters and applying this theorem gives the
+claim by Weyl's criterion and the prime number theorem modulo
+three.
+
+We use the phases and sums in \eqref{eq:phases}--\eqref{eq:det-terms}
+and the identity \eqref{eq:det}, all established before the use
+of Lemma~\ref{lem:phase} in Proposition~\ref{prop:det}.
+For a real triple the two selected phases determine the third
+because $x_1x_2x_3=1$. Thus the normalized phases $x_j$ can
+approach any triple of modulus one with product one.
+The scaling of the roots cancels against that of $\rho$ in
+$\Gamma_\sigma$. Take the target phases to be
+$(\exp(\ii\theta),1,\exp(-\ii\theta))$.
+In \eqref{eq:det-terms}, $D_-^{\,\circ}$ has a simple zero at
+$\theta=0$, since $A_1-A_3=-3r_2\ne0$ in the
+local numbering of the triple. The numerator $B^\circ$ has
+a double zero with quadratic coefficient $r_2 A_2\ne0$.
+Continuity for small $\theta\ne0$ thus permits any sufficiently
+small strictly positive value of $|\Gamma_\sigma|^2$ as a limit.
+
+For a cubic with a single real root $r_j$ at the base, divide the
+three base roots by $\rho_\circ$ to obtain the physical wavenumbers
+$r,w,\ol w$, where $r=r_j/\rho_\circ$ and $\operatorname{Im}w>0$.
+They are independent of $q$. Put $l=qL_\circ$ and expand
+$h_\sigma$ in the basis
+\[
+ \ee^{\ii r x},\qquad \ee^{\ii w x},\qquad
+ \ee^{\ii\ol w(x-l)}
+\]
+with coefficients $A,B,C$. Here
+$E=\ee^{\ii r l}=\exp(2\pi\ii q r_j/3)$. Omitting
+terms with exponentially small multipliers gives the equations
+\[
+ A+B=-1,\qquad AE+C=-\alpha_\sigma,\qquad
+ rAE+\ol w C=0 .
+\]
+The inverse matrix is bounded uniformly for $|E|=1$ since
+$r-\ol w\ne0$, so restoring the omitted terms changes the
+coefficients by $O(\exp(-c q))$ for some $c>0$. Substitution
+of $AE=\ol w\alpha_\sigma/(r-\ol w)$ into the derivative gives
+\[
+ \Gamma_\sigma=\ii w
+   \left(\frac{(r-w)\ol w}{(r-\ol w)w}\,
+        \alpha_\sigma\exp(-\ii r q L_\circ)-1\right)
+                 +O(\exp(-c q)).
+\]
+The coefficient of the variable phase has modulus one inside
+the parentheses. The limiting squared modulus thus ranges over
+$[0,4|w|^2]$.
+
+For each double choose admissible target phases giving a strictly
+positive limiting squared modulus. Joint equidistribution supplies
+a single increasing sequence of inert primes along which the selected
+phases approach their targets. After discarding a finite prefix,
+every length $qL_\circ$ in this sequence satisfies \eqref{eq:test}
+with the same frequency set as its base. Applying the construction
+separately to the three choices in \eqref{eq:bases} proves
+Corollary~\ref{cor:independent}(3).
+Finally, $N=3q^2$ with $q$ inert gives infinitely many lengths
+with just the stationary direction.\qed

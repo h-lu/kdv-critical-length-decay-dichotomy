@@ -1,0 +1,26 @@
+N=7: all 1 entries inside saved bounds, 1 harmonics
+N=21: all 1 entries inside saved bounds, 1 harmonics
+N=147: all 1 entries inside saved bounds, 1 harmonics
+N=91: all 4 entries inside saved bounds, 4 harmonics
+N=273: all 4 entries inside saved bounds, 4 harmonics
+N=7203: all 4 entries inside saved bounds, 4 harmonics
+N=11419: all 4 entries inside saved bounds, 4 harmonics
+N=27979: all 9 entries inside saved bounds, 9 harmonics
+N=40719: all 9 entries inside saved bounds, 9 harmonics
+N=714717675: all 9 entries inside saved bounds, 9 harmonics
+N=93: direct trace and integer-root formula intersect in |Gamma|^2 [1.446617644324668488157072, 1.446617644324668488157073]
+ doubled numerator 237721136 |Gamma|^2 [0.25970545702749222745, 0.25970545702749222746]
+ doubled numerator 298119136 |Gamma|^2 [5.26271922384818834592, 5.26271922384818834593]
+ doubled numerator 347483264 |Gamma|^2 [0.21887526109722466284, 0.21887526109722466285]
+ doubled numerator 461984864 |Gamma|^2 [1.12640039822012634892, 1.12640039822012634893]
+ doubled numerator 642776864 |Gamma|^2 [0.01468074253741505452, 0.01468074253741505453]
+ doubled numerator 812756336 |Gamma|^2 [0.43238911156799372488, 0.43238911156799372489]
+ doubled numerator 931011664 |Gamma|^2 [0.37967358472476886154, 0.37967358472476886155]
+ doubled numerator 968785664 |Gamma|^2 [2.02529002185775631776, 2.02529002185775631777]
+ doubled numerator 1045513264 |Gamma|^2 [0.43154992082287604017, 0.43154992082287604018]
+ doubled numerator 1139676736 |Gamma|^2 [2.32110330960162441033, 2.32110330960162441034]
+ doubled numerator 1179589136 |Gamma|^2 [1.02326119103408623583, 1.02326119103408623584]
+ doubled numerator 1187619664 |Gamma|^2 [2.02847164440676468041, 2.02847164440676468042]
+N=447811: 12 planes and both decompositions [(173741632, 522756632), (230992432, 465505832)]
+ common numerator 696498264 |Gamma|^2 [0.11809487147647639855, 0.11809487147647639856]
+PASS

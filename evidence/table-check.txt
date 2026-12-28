@@ -1,0 +1,20 @@
+All five programs and all five records match the original SHA-256 subset.
+N=11419 (70,53) P=577456 2P=1154912 uniform-gap.txt:4 a = delta, inside (0.00016023, 0.00016024).
+N=11419 (77,45) P=1063456 2P=2126912 uniform-gap.txt:7 d = delta, inside (0.00053014, 0.00053015).
+N  method  count  quantity  table-bound  smallest-saved-lower-endpoint  record
+7 M 1 |Gamma|^2 0.97 0.972544306389280854368 coefficients.txt
+21 M 1 |Gamma|^2 0.46 0.465023199315434414712 coefficients.txt
+91 M 2 |Gamma|^2 0.058 0.058299450220557146016 coefficients.txt
+93 R 1 |Gamma|^2 1.44 1.446617644324668488157072 projections.txt
+147 M 1 |Gamma|^2 1.90 1.904123239249928658726 coefficients.txt
+273 M 2 |Gamma|^2 0.052 0.052678403416943298019 coefficients.txt
+7203 M 2 |Gamma|^2 0.16 0.165980081002402352780 coefficients.txt
+11419 M 2 delta 0.00016 0.0001602346136290652568039465161674363353 uniform-gap.txt
+27979 M 3 |Gamma|^2 0.013 0.013250436942107126784 coefficients.txt
+40719 R 3 |Gamma|^2 0.0011 0.001173546154503832204560 cycles.txt
+447811 R 12 |Gamma|^2 0.014 0.01468074253741505452 projections.txt
+714717675 R 3 |Gamma|^2 0.10 0.107264604897203609870728 cycles.txt
+33 positive doubles counted by length at 12 lengths.
+N=147 pure limit in 285.678992823587736 to 285.678992823587737
+N=147 mixed limit in 259.684662933445559 to 259.684662933445560
+PASS (comparison against the recorded intervals only)
