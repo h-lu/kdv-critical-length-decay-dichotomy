@@ -4,7 +4,7 @@
 
 [Paper (PDF, 29 pages)](manuscript/kdv-mainline.pdf) ·
 [LaTeX source](manuscript/kdv-mainline.tex) · [Proof map](docs/PROOF-MAP.md) ·
-[Reproduction](REPRODUCE.md) · [Zenodo preprint · DOI 10.5281/zenodo.25709057](https://doi.org/10.5281/zenodo.25709057)
+[Reproduction](REPRODUCE.md) · [Zenodo preprint · DOI 10.5281/zenodo.25709057](https://doi.org/10.5281/zenodo.25709057) · [Hexagon preprint](https://hexagonmath.org/2612.10109v1)
 
 ## Research problem
 
