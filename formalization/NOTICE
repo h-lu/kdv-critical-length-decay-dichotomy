@@ -1,0 +1,10 @@
+A sharp decay dichotomy for the Korteweg–de Vries equation at critical lengths
+Original Lean formalization: copyright 2026 Haibo Lu; Apache-2.0.
+AI-assisted statement and proof development with OpenAI Codex. The Lean proof
+package is distinct from the CC BY 4.0 manuscript and original reproduction
+materials.
+Third-party source adapted from OpenAI Math, commit
+231fff3d84657fd4e36282e32c099d048bbe6b68; see KdvSolution/Brouwer,
+KdvSolution/Eisenstein, KdvSolution/Vaughan for notices and original
+license files and SOURCE-PROVENANCE.tsv for upstream references.
+External Lean/Mathlib dependencies are pinned and not redistributed.

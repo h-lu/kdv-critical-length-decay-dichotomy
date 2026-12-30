@@ -1,0 +1,93 @@
+name: Lean formal verification
+on:
+  push:
+    branches: [main, 'ci/kdv-formalization-20261230']
+    paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE.md', 'LICENSE-SCOPE.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - config: formalization/comparators/Actions.json
+            metadata: formalization/metadata/Actions/formalization.yaml
+            request: kdv00261230a
+          - config: formalization/comparators/Bases.json
+            metadata: formalization/metadata/Bases/formalization.yaml
+            request: kdv01261230a
+          - config: formalization/comparators/Cubic.json
+            metadata: formalization/metadata/Cubic/formalization.yaml
+            request: kdv02261230a
+          - config: formalization/comparators/Direct.json
+            metadata: formalization/metadata/Direct/formalization.yaml
+            request: kdv03261230a
+          - config: formalization/comparators/Energy.json
+            metadata: formalization/metadata/Energy/formalization.yaml
+            request: kdv04261230a
+          - config: formalization/comparators/Envelope.json
+            metadata: formalization/metadata/Envelope/formalization.yaml
+            request: kdv05261230a
+          - config: formalization/comparators/Factor.json
+            metadata: formalization/metadata/Factor/formalization.yaml
+            request: kdv06261230a
+          - config: formalization/comparators/Families.json
+            metadata: formalization/metadata/Families/formalization.yaml
+            request: kdv07261230a
+          - config: formalization/comparators/FirstMixed.json
+            metadata: formalization/metadata/FirstMixed/formalization.yaml
+            request: kdv08261230a
+          - config: formalization/comparators/FirstOptimum.json
+            metadata: formalization/metadata/FirstOptimum/formalization.yaml
+            request: kdv09261230a
+          - config: formalization/comparators/Flux.json
+            metadata: formalization/metadata/Flux/formalization.yaml
+            request: kdv10261230a
+          - config: formalization/comparators/Limits.json
+            metadata: formalization/metadata/Limits/formalization.yaml
+            request: kdv11261230a
+          - config: formalization/comparators/LogTime.json
+            metadata: formalization/metadata/LogTime/formalization.yaml
+            request: kdv12261230a
+          - config: formalization/comparators/Loss.json
+            metadata: formalization/metadata/Loss/formalization.yaml
+            request: kdv13261230a
+          - config: formalization/comparators/Main.json
+            metadata: formalization/metadata/Main/formalization.yaml
+            request: kdv14261230a
+          - config: formalization/comparators/Optimization.json
+            metadata: formalization/metadata/Optimization/formalization.yaml
+            request: kdv15261230a
+          - config: formalization/comparators/Phases.json
+            metadata: formalization/metadata/Phases/formalization.yaml
+            request: kdv16261230a
+          - config: formalization/comparators/Polynomial.json
+            metadata: formalization/metadata/Polynomial/formalization.yaml
+            request: kdv17261230a
+          - config: formalization/comparators/Profiles.json
+            metadata: formalization/metadata/Profiles/formalization.yaml
+            request: kdv18261230a
+          - config: formalization/comparators/Response.json
+            metadata: formalization/metadata/Response/formalization.yaml
+            request: kdv19261230a
+          - config: formalization/comparators/Spectrum.json
+            metadata: formalization/metadata/Spectrum/formalization.yaml
+            request: kdv20261230a
+          - config: formalization/comparators/Stationary.json
+            metadata: formalization/metadata/Stationary/formalization.yaml
+            request: kdv21261230a
+          - config: formalization/comparators/Step.json
+            metadata: formalization/metadata/Step/formalization.yaml
+            request: kdv22261230a
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}

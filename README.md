@@ -6,6 +6,13 @@
 [LaTeX source](manuscript/kdv-mainline.tex) · [Proof map](docs/PROOF-MAP.md) ·
 [Reproduction](REPRODUCE.md) · [Zenodo preprint · DOI 10.5281/zenodo.25709057](https://doi.org/10.5281/zenodo.25709057) · [Hexagon preprint](https://hexagonmath.org/2612.10109v1)
 
+## Lean formalization
+
+[Exact 49-target Lean source and verification workflow](formalization/README.md).
+All 49 selected proof bodies passed local Lean checks; official independent
+verification is pending. Five statements retain the explicit complex Schanuel
+hypothesis. No official CI or registry acceptance is claimed yet.
+
 ## Research problem
 
 Consider the unforced real Korteweg–de Vries equation on an interval:
@@ -137,5 +144,5 @@ The interval arithmetic records accompany the mathematical arguments.
 The TeX manuscript and figures are provided directly; no external
 computation is needed to compile the paper.
 
-The manuscript and original figures are [CC BY 4.0](LICENSE.md).
+The manuscript and original figures are [CC BY 4.0](PAPER-LICENSE.md).
 The paper includes its standard AI-use disclosure.

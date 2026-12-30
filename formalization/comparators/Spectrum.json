@@ -1,0 +1,12 @@
+{
+  "challenge_module": "KdvChallenge.Spectrum",
+  "solution_module": "KdvSolution.Spectrum",
+  "theorem_names": [
+    "Kdv.undamped_modes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

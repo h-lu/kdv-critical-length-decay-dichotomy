@@ -1,0 +1,16 @@
+{
+  "challenge_module": "KdvChallenge.Phases",
+  "solution_module": "KdvSolution.Phases",
+  "theorem_names": [
+    "Kdv.phase_basis",
+    "Kdv.laurent_phases",
+    "Kdv.separated_phases",
+    "Kdv.response_converse",
+    "Kdv.all_doubles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

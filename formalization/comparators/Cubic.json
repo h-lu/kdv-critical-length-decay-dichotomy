@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KdvChallenge.Cubic",
+  "solution_module": "KdvSolution.Cubic",
+  "theorem_names": [
+    "Kdv.cubic_dissipation",
+    "Kdv.angular_maximum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "KdvChallenge.FirstOptimum",
+  "solution_module": "KdvSolution.FirstOptimum",
+  "theorem_names": [
+    "Kdv.first_uniform"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

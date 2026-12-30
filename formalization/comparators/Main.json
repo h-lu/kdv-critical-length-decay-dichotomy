@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KdvChallenge.Main",
+  "solution_module": "KdvSolution.Main",
+  "theorem_names": [
+    "Kdv.fixed_length",
+    "Kdv.all_critical"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

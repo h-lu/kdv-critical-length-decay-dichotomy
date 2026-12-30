@@ -1,0 +1,225 @@
+module
+
+public import Mathlib
+
+/-!
+# Imaginary spectrum and real reducing subspaces
+Statement for independent review. All theorem bodies are open.
+Haibo Lu, A sharp decay dichotomy for the Korteweg–de Vries equation at critical lengths.
+Source revision 59d85fd7f6fe5fdc0cce71a5ebc0c2f0d336cfde.
+-/
+
+@[expose] public section
+noncomputable section
+open Set Filter Topology MeasureTheory
+open scoped Classical Real ComplexConjugate InnerProductSpace
+set_option autoImplicit false
+
+namespace Kdv
+
+/-- Ordered pair of positive integers when in the set below. -/
+abbrev Pair := ℕ × ℕ
+
+/-- All ordered representations in (1.2). Both entries are bounded by N. -/
+def pairs (N : ℕ) : Finset Pair :=
+  ((Finset.Icc 1 N) ×ˢ (Finset.Icc 1 N)).filter fun a =>
+    a.1 ^ 2 + a.1 * a.2 + a.2 ^ 2 = N
+
+/-- A critical index, hence not zero. -/
+def Critical (N : ℕ) : Prop := (pairs N).Nonempty
+
+/-- The length in (1.2). -/
+def len (N : ℕ) : ℝ := 2 * π * Real.sqrt ((N : ℝ) / 3)
+
+/-- Spectral scale in (2.6). -/
+def ρ (N : ℕ) : ℝ := Real.sqrt (3 * (N : ℝ))
+
+/-- Basic common period, not required to be least. -/
+def period (N : ℕ) : ℝ := 2 * π * ρ N ^ 3
+
+/-- A diagonal representation and thus the presence of the stationary mode. -/
+def Stationary (N : ℕ) : Prop := ∃ a ∈ pairs N, a.1 = a.2
+
+/-- One representative of each oscillatory plane, k > l. -/
+def positive (N : ℕ) := (pairs N).filter fun a => a.2 < a.1
+
+/-- Signed integer numerator. In particular the subtraction is in ℤ. -/
+def numerator (a : Pair) : ℤ :=
+  let k : ℤ := a.1
+  let l : ℤ := a.2
+  (2 * k + l) * (k - l) * (k + 2 * l)
+
+/-- Signed temporal frequency p of (2.6). -/
+def freq (N : ℕ) (a : Pair) : ℝ := (numerator a : ℝ) / ρ N ^ 3
+
+/-- Full signed frequency set, including zero exactly at stationary lengths. -/
+def Ω (N : ℕ) := (pairs N).image (freq N)
+
+/-- Increasing spatial wavenumbers in (2.6), indexed cyclically from zero. -/
+def wave (N : ℕ) (a : Pair) (j : Fin 3) : ℝ :=
+  let k : ℝ := a.1
+  let l : ℝ := a.2
+  ![-2*k-l, k-l, k+2*l] j / ρ N
+
+/-- Coefficient aⱼ in (2.7). Fin 3 addition is cyclic. -/
+def weight (N : ℕ) (a : Pair) (j : Fin 3) : ℝ :=
+  wave N a (j+2) - wave N a (j+1)
+
+/-- Lebesgue measure restricted to the open interval (0,L), for space or time. -/
+def interval (L : ℝ) : Measure ℝ := volume.restrict (Ioo 0 L)
+
+/-- The Hilbert space of equivalence classes on (0,L). -/
+abbrev H (L : ℝ) (𝕜 : Type := ℝ) [RCLike 𝕜] := Lp 𝕜 2 (interval L)
+
+/-- Coordinates for X_T and the observed trace. The first two entries are restricted
+to the closed graph of the zero-Dirichlet derivative by the condition below. -/
+abbrev Window (L T : ℝ) :=
+  C(Icc (0 : ℝ) T, H L ℝ) × Lp (H L ℝ) 2 (interval T) × Lp ℝ 2 (interval T)
+
+section
+variable {L : ℝ} {𝕜 : Type} [RCLike 𝕜]
+
+/-- The absolutely continuous representative of u starts at a and has weak derivative v. -/
+def Primitive (u : H L 𝕜) (a : 𝕜) (v : H L 𝕜) : Prop :=
+  ∀ᵐ x ∂interval L, u x = a + ∫ y in Ioo 0 x, v y
+
+/-- Graph of the weak derivative on H¹₀. The integral fixes the second Dirichlet value. -/
+def ZeroEnds (u v : H L 𝕜) : Prop :=
+  Primitive u 0 v ∧ (∫ x in Ioo 0 L, v x) = 0
+
+/-- Full H³ generator graph. v = u', w = u'', w' = -g-v, v(0) = τ, v(L) = 0. -/
+def Graph (u g : H L 𝕜) (τ : 𝕜) : Prop :=
+  ∃ (v w : H L 𝕜) (a : 𝕜), ZeroEnds u v ∧ Primitive v τ w ∧
+    τ + (∫ x in Ioo 0 L, w x) = 0 ∧ Primitive w a (-g - v)
+
+/-- A family of bounded linear operators, used only at nonnegative times. -/
+abbrev LinearFamily (L : ℝ) (𝕜 : Type) [RCLike 𝕜] := ℝ → H L 𝕜 →L[𝕜] H L 𝕜
+
+/-- Strongly continuous contraction semigroup with exactly the forward KdV generator. -/
+def Generates (S : LinearFamily L 𝕜) : Prop :=
+  (∀ u, S 0 u = u) ∧
+  (∀ t ≥ 0, ∀ s ≥ 0, ∀ u, S (t + s) u = S t (S s u)) ∧
+  (∀ t ≥ 0, ∀ u, ‖S t u‖ ≤ ‖u‖) ∧
+  (∀ u, ContinuousOn (fun t => S t u) (Ici 0)) ∧
+  ∀ u g : H L 𝕜, HasDerivWithinAt (fun t => S t u) g (Ici 0) 0 ↔ ∃ τ, Graph u g τ
+end
+
+/-- The real Hilbert space at critical index N. -/
+abbrev State (N : ℕ) := H (len N) ℝ
+
+/-- Canonical L² class of a continuous function on the bounded interval. -/
+def sampled (N : ℕ) (f : ℝ → ℝ) (hf : Continuous f) : State N :=
+  have hm : MemLp f 2 (interval (len N)) := by
+    apply (memLp_two_iff_integrable_sq hf.aestronglyMeasurable).2
+    exact ((hf.pow 2).continuousOn.integrableOn_compact isCompact_Icc).mono_set
+      Ioo_subset_Icc_self
+  hm.toLp f
+
+/-- Complex spatial mode (2.7) for an oriented nondiagonal pair. -/
+def ψ (N : ℕ) (a : Pair) (x : ℝ) : ℂ :=
+  ∑ j : Fin 3, (weight N a j : ℂ) * Complex.exp (Complex.I * wave N a j * x)
+
+/-- Real part of ψ as a vector of H. -/
+def cosMode (N : ℕ) (a : Pair) : State N :=
+  sampled N (fun x => (ψ N a x).re) (by unfold ψ; fun_prop)
+
+/-- Imaginary part of ψ as a vector of H. -/
+def sinMode (N : ℕ) (a : Pair) : State N :=
+  sampled N (fun x => (ψ N a x).im) (by unfold ψ; fun_prop)
+
+/-- The stationary vector φ = 1 − cos x, used only in the diagonal case. -/
+def φ (N : ℕ) : State N := sampled N (fun x => 1 - Real.cos x) (by fun_prop)
+
+/-- Real spanning list for the undamped subspace, with the zero mode included only if present. -/
+def generators (N : ℕ) : Finset (State N) :=
+  (positive N).image (cosMode N) ∪ (positive N).image (sinMode N) ∪
+  (if Stationary N then {φ N} else ∅)
+
+/-- Undamped real subspace in §2.2, as a subspace of the actual L² space. -/
+def M (N : ℕ) : Submodule ℝ (State N) := Submodule.span ℝ (generators N : Set (State N))
+
+/-- A finite spanning set suffices to form the orthogonal projections. -/
+instance finiteM (N : ℕ) : FiniteDimensional ℝ (M N) :=
+  FiniteDimensional.span_of_finite ℝ (Finset.finite_toSet (generators N))
+
+/-- Undamped states with their inherited L² norm. -/
+abbrev Z (N : ℕ) := ↥(M N)
+
+/-- Orthogonal complement with its inherited L² norm. -/
+abbrev Stable (N : ℕ) := ↥(M N)ᗮ
+
+/-- Orthogonal projection to M, with codomain M. -/
+def P (N : ℕ) : State N →L[ℝ] Z N := (M N).orthogonalProjectionOnto
+
+/-- Actual real dimension of the mode space. It is a target that it counts ordered pairs. -/
+def dim (N : ℕ) := Module.finrank ℝ (Z N)
+
+section
+variable {N : ℕ}
+
+/-- Stationary coefficient in (2.9), set to zero when there is no diagonal. -/
+def c (z : Z N) : ℝ :=
+  if Stationary N then 2 * inner ℝ (z : State N) (φ N) / (3 * len N) else 0
+
+/-- Complex amplitude of an oriented pair in (2.9), with first slot linear in the paper.
+The two real inner products avoid a change of complex inner product convention. -/
+def amplitude (z : Z N) (a : Pair) : ℂ :=
+  ((inner ℝ (z : State N) (cosMode N a) : ℂ) -
+    Complex.I * inner ℝ (z : State N) (sinMode N a)) / (6 * (len N : ℂ))
+
+/-- Stationary modal energy. -/
+def X (z : Z N) : ℝ := 3 * len N / 2 * c z ^ 2
+
+/-- Energy in the real plane belonging to the positive pair a. -/
+def Y (z : Z N) (a : Pair) : ℝ := 12 * len N * ‖amplitude z a‖ ^ 2
+
+/-- Both conjugate modes with amplitudes q and its conjugate. -/
+def planeVector (N : ℕ) (a : Pair) (q : ℂ) : State N :=
+  (2 * q.re) • cosMode N a - (2 * q.im) • sinMode N a
+
+/-- Real reconstruction after rotation by time s according to (2.9). -/
+def synthesize (s : ℝ) (z : Z N) : State N :=
+  c z • φ N + ∑ a ∈ positive N,
+    planeVector N a (Complex.exp (-Complex.I * freq N a * s) * amplitude z a)
+
+/-- The common rotation on M. P merely bundles the reconstructed vector in its subspace. -/
+def R (s : ℝ) (z : Z N) : Z N := P N (synthesize s z)
+end
+
+/-- A positive multiple of T_* with the contraction required in (2.8). -/
+def GoodPeriod (N : ℕ) (T : ℝ) : Prop :=
+  (∃ n : ℕ, 0 < n ∧ T = n * period N) ∧
+  ∃ S : LinearFamily (len N) ℝ, Generates S ∧
+    ∃ r ∈ Ico (0 : ℝ) (1 / ((4 : ℕ) : ℝ)), ∀ w : Stable N, ‖S T (w : State N)‖ ≤ r * ‖w‖
+
+/-- Imaginary-axis eigenpair, including the boundary conditions in the graph. -/
+def Eigen (N : ℕ) (p : ℝ) (u : H (len N) ℂ) : Prop :=
+  ∃ τ, Graph u ((-Complex.I * p) • u) τ
+
+/-- Complex eigenspace on the imaginary axis and simplicity, including no Jordan chains. -/
+def Spectrum (N : ℕ) : Prop :=
+  (∀ p, p ∈ Ω N ↔ ∃ u ≠ 0, Eigen N p u) ∧
+  (∀ a ∈ pairs N, ∀ u, Eigen N (freq N a) u ↔
+    ∃ α : ℂ, ∀ᵐ x ∂interval (len N),
+      u x = α * (if a.1 = a.2 then (1 - Real.cos x : ℂ) else ψ N a x)) ∧
+  ∀ p : ℝ, ∀ u v : H (len N) ℂ, Eigen N p v →
+    (∃ τ, Graph u ((-Complex.I * p) • u + v) τ) → v = 0
+
+/-- Periodic unitary part in real coordinates, reducing decomposition and stable estimate. -/
+def LinearSplit (N : ℕ) (S : LinearFamily (len N) ℝ) : Prop :=
+  (∀ t : ℝ, ∀ z : Z N, ‖R t z‖ = ‖z‖ ∧ R (t + period N) z = R t z) ∧
+  (∀ t ≥ 0, ∀ z : Z N, S t (z : State N) = (R t z : State N)) ∧
+  (∀ t ≥ 0, ∀ w : Stable N, S t (w : State N) ∈ (M N)ᗮ) ∧
+  ∃ C > 0, ∃ ω > 0, ∀ t ≥ 0, ∀ w : Stable N,
+    ‖S t (w : State N)‖ ≤ C * Real.exp (-ω * t) * ‖w‖
+
+/-- Lemma 2.3 and (2.8)–(2.9). The dimension is an actual finrank. -/
+theorem undamped_modes (N : ℕ) (hN : Critical N) :
+    Spectrum N ∧ Set.InjOn (freq N) (pairs N : Set Pair) ∧
+    dim N = (pairs N).card ∧
+    (∀ z : Z N, synthesize 0 z = (z : State N) ∧
+      ‖z‖ ^ 2 = X z + ∑ a ∈ positive N, Y z a) ∧
+    (∃ S, Generates S ∧ LinearSplit N S) ∧ ∃ T, GoodPeriod N T := by
+  sorry
+
+end Kdv

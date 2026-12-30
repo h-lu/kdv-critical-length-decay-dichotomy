@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KdvChallenge.Bases",
+  "solution_module": "KdvSolution.Bases",
+  "theorem_names": [
+    "Kdv.laurent_cubics",
+    "Kdv.prime_multiples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

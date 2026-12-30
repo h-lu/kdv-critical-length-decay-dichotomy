@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KdvChallenge.Direct",
+  "solution_module": "KdvSolution.Direct",
+  "theorem_names": [
+    "Kdv.table_bounds",
+    "Kdv.exceptional_delta"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

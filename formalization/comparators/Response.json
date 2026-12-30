@@ -1,0 +1,16 @@
+{
+  "challenge_module": "KdvChallenge.Response",
+  "solution_module": "KdvSolution.Response",
+  "theorem_names": [
+    "Kdv.simultaneous_splitting",
+    "Kdv.harmonic_exclusion",
+    "Kdv.response_unique",
+    "Kdv.test_equivalence",
+    "Kdv.split_and_determinant"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

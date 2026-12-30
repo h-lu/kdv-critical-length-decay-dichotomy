@@ -1,0 +1,14 @@
+{
+  "challenge_module": "KdvChallenge.FirstMixed",
+  "solution_module": "KdvSolution.FirstMixed",
+  "theorem_names": [
+    "Kdv.first_mixed",
+    "Kdv.first_enclosures",
+    "Kdv.first_individual"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

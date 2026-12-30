@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KdvChallenge.Stationary",
+  "solution_module": "KdvSolution.Stationary",
+  "theorem_names": [
+    "Kdv.endpoint_law",
+    "Kdv.stationary_selection"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

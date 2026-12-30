@@ -1,0 +1,12 @@
+{
+  "challenge_module": "KdvChallenge.Polynomial",
+  "solution_module": "KdvSolution.Polynomial",
+  "theorem_names": [
+    "Kdv.polynomial_model"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "KdvChallenge.Loss",
+  "solution_module": "KdvSolution.Loss",
+  "theorem_names": [
+    "Kdv.two_period_loss",
+    "Kdv.slow_mean"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

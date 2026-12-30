@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: A sharp decay dichotomy for the Korteweg–de Vries equation at critical lengths
+    — Profiles
+  description: Lean formalization for 1 audited declarations in the Profiles group,
+    among 49 selected statements. Five paper claims in the complete formalization
+    explicitly assume complex Schanuel; no proof of that hypothesis is imported.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.AP
+  - math.NT
+  msc2020:
+  - 35Q53
+  - 35B40
+  - 35B35
+  - 93D20
+  - 11G30
+sources:
+- title: A sharp decay dichotomy for the Korteweg–de Vries equation at critical lengths
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/kdv-critical-length-decay-dichotomy/blob/59d85fd7f6fe5fdc0cce71a5ebc0c2f0d336cfde/manuscript/kdv-mainline.pdf
+  note: Paper SHA-256 2f05c3e7677de0dfb5f9484ba30baeb8b0116535763053f8f75ff32cee9545a8;
+    TARGETS.tsv gives source anchors and exact declarations.
+- title: Schanuel's conjecture
+  authors:
+  - OpenAI
+  type: paper
+  relationship: background
+  location: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/build/main.tex
+  note: External hypothesis only; the Lean formalization does not import a proof.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0, pinned Mathlib and local proof checks
+  notes: AI-assisted statement transcription and proof development; independent semantic
+    statement review and local proof-side verification.
+review:
+  status: Local exact proof types and Lean checks complete; official independent verification
+    pending.
+  notes: Independent review concerned the frozen statements. Prior local standalone
+    three-kernel records cover 25 of all 49 targets; this CI must verify every group.
+    No registry acceptance claimed.
+status:
+  scope: Proof-side declarations only; reference Challenge contains intentional placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Local exact proof types and proof compilation passed. Official protected
+    verification pending.
+  main_results:
+  - declaration: Kdv.rotating_profiles
+    file: KdvSolution/Profiles.lean
+    sorry_count: 0
+    comparator_config: comparators/Profiles.json
+alignment:
+  namespace: Kdv
+  statements:
+  - source: Paper pages 16, profiles.tex:8–19
+    lean: Kdv.rotating_profiles
+    module: KdvSolution.Profiles
+    status: proved

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "KdvChallenge.Envelope",
+  "solution_module": "KdvSolution.Envelope",
+  "theorem_names": [
+    "Kdv.optimal_uniform"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

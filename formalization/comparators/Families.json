@@ -1,0 +1,15 @@
+{
+  "challenge_module": "KdvChallenge.Families",
+  "solution_module": "KdvSolution.Families",
+  "theorem_names": [
+    "Kdv.stationary_only",
+    "Kdv.twelve_lengths",
+    "Kdv.infinite_families",
+    "Kdv.stationary_sequence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

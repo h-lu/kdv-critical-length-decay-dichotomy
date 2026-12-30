@@ -1,0 +1,12 @@
+{
+  "challenge_module": "KdvChallenge.LogTime",
+  "solution_module": "KdvSolution.LogTime",
+  "theorem_names": [
+    "Kdv.logarithmic_dynamics"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

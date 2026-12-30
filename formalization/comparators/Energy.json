@@ -1,0 +1,15 @@
+{
+  "challenge_module": "KdvChallenge.Energy",
+  "solution_module": "KdvSolution.Energy",
+  "theorem_names": [
+    "Kdv.forced_linear",
+    "Kdv.global_energy",
+    "Kdv.noncritical",
+    "Kdv.time_map_derivative"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
