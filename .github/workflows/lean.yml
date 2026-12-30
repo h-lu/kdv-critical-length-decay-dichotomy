@@ -1,7 +1,7 @@
 name: Lean formal verification
 on:
   push:
-    branches: [main, 'ci/kdv-formalization-20261230']
+    branches: [main]
     paths: ['formalization/**', '.github/workflows/lean.yml', 'README.md', 'LICENSE', 'PAPER-LICENSE.md', 'LICENSE-SCOPE.md']
   workflow_dispatch:
 permissions:

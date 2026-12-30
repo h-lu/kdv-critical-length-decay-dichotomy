@@ -8,10 +8,16 @@
 
 ## Lean formalization
 
-[Exact 49-target Lean source and verification workflow](formalization/README.md).
-All 49 selected proof bodies passed local Lean checks; official independent
-verification is pending. Five statements retain the explicit complex Schanuel
-hypothesis. No official CI or registry acceptance is claimed yet.
+[![Lean formal verification](https://github.com/h-lu/kdv-critical-length-decay-dichotomy/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/kdv-critical-length-decay-dichotomy/actions/workflows/lean.yml)
+
+[Lean source and verification workflow](formalization/README.md) ·
+[Exact 49 formalization targets](formalization/TARGETS.tsv).
+
+The targets cover the fixed-length and all-critical-length decay dichotomies,
+unconditional families, energy and spectral analysis, finite-dimensional
+reduction, boundary observations and quartic loss, optimal uniform decay,
+individual low-dimensional limits, and the first mixed critical length.
+Five statements retain the explicit complex Schanuel hypothesis.
 
 ## Research problem
 
