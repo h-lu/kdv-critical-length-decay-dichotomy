@@ -1,5 +1,9 @@
 # A sharp decay dichotomy for the Korteweg–de Vries equation at critical lengths
 
+[![Lean formal verification](https://github.com/h-lu/kdv-critical-length-decay-dichotomy/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/kdv-critical-length-decay-dichotomy/actions/runs/52650325744)
+
+**Formalization scope:** 49 selected targets passed official verification, including the fixed-length and all-critical-length dichotomies. Five retain the explicit external complex Schanuel hypothesis; see [exact targets](formalization/TARGETS.tsv). [official run](https://github.com/h-lu/kdv-critical-length-decay-dichotomy/actions/runs/52650325744).
+
 **Haibo Lu · Shanghai Institute of Technology**
 
 [Paper (PDF, 29 pages)](manuscript/kdv-mainline.pdf) ·
@@ -8,7 +12,7 @@
 
 ## Lean formalization
 
-[![Lean formal verification](https://github.com/h-lu/kdv-critical-length-decay-dichotomy/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/kdv-critical-length-decay-dichotomy/actions/workflows/lean.yml)
+
 
 [Lean source and verification workflow](formalization/README.md) ·
 [Exact 49 formalization targets](formalization/TARGETS.tsv).
